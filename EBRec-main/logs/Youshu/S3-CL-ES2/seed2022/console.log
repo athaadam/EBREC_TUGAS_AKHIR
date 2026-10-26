@@ -1,0 +1,84 @@
+C:\Users\adam\Documents\TUGAS AKHIR EBREC\EBRec-main\models\EBRec.py:44: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_new.cpp:655.)
+  graph = torch.sparse.FloatTensor(torch.LongTensor(indices), torch.FloatTensor(values), torch.Size(graph.shape))
+>>>>>>>>>>B-I statistics>>>>>>>>>>
+Average interactions 37.02934265136719
+Non-zero rows 1.0
+Non-zero columns 0.8566981995727799
+Matrix density 0.0011299769286862884
+>>>>>>>>>>U-I statistics>>>>>>>>>>
+Average interactions 17.230377197265625
+Non-zero rows 0.9958950118173903
+Non-zero columns 0.641867561794324
+Matrix density 0.0005257972814327529
+>>>>>>>>>>U-B statistics in train>>>>>>>>>>
+Average interactions 4.281129360198975
+Non-zero rows 0.3680806070406767
+Non-zero columns 0.8645986166422134
+Matrix density 0.0008973233061660289
+>>>>>>>>>>U-B statistics in tune>>>>>>>>>>
+Average interactions 0.6454783082008362
+Non-zero rows 0.3680806070406767
+Non-zero columns 0.34835464263257176
+Matrix density 0.00013529203381263145
+>>>>>>>>>>U-B statistics in test>>>>>>>>>>
+Average interactions 1.2123398780822754
+Non-zero rows 0.3680806070406767
+Non-zero columns 0.5017815971494446
+Matrix density 0.0002541060245785134
+{'data_path': './datasets', 'batch_size_train': 4096, 'batch_size_test': 4096, 'topk': [20, 40], 'neg_num': 1, 'aug_type': 'ED', 'ed_interval': 1, 'embedding_sizes': [64], 'num_layerss': [1], 'item_level_ratios': [0.6], 'bundle_level_ratios': [0.4], 'bundle_agg_ratios': [0.1], 'lrs': [0.001], 'l2_regs': [0.0001], 'c_lambdas': [0.03], 'c_temps': [0.24], 'epochs': 100, 'test_interval': 1, 'enhance': '/lightgclyoushu_result30.npy', 'weight': 1, 'num_workers': 0, 'student_variant': 'cl', 'student_embedding_size': 32, 'student_num_layers': 1, 'gnn_type': 'GCN', 'gnn_activation': 'LeakyReLU', 'student_lambda_cl': None, 'teacher_cache': None, 'kd_alpha': 1.0, 'kd_beta': 1.0, 'kd_rho': 0.25, 'kd_m': 256, 'kd_use_feat': True, 'kd_use_rel': True, 'kd_rel_entity': 'both', 'es_type': 'ES2', 'es_window': 5, 'es_tau': 0.5, 'es_tau_rep': 0.99, 'es_delta': 0.0, 'es_patience': 3, 'dataset': 'Youshu', 'model': 'EBRec', 'gpu': '0', 'info': '', 'scenario': 'S3-CL', 'seed': 2022, 'num_users': 8039, 'num_bundles': 4771, 'num_items': 32770, 'device': device(type='cuda', index=0)}
+  0%|          | 0/8 [00:00<?, ?it/s]epoch 0, loss: 1.7140, bpr: 0.6867:   0%|          | 0/8 [00:00<?, ?it/s]epoch 0, loss: 1.7140, bpr: 0.6867:  12%|#2        | 1/8 [00:00<00:05,  1.37it/s]epoch 0, loss: 1.5309, bpr: 0.6731:  12%|#2        | 1/8 [00:01<00:05,  1.37it/s]epoch 0, loss: 1.5309, bpr: 0.6731:  25%|##5       | 2/8 [00:01<00:02,  2.16it/s]epoch 0, loss: 1.4081, bpr: 0.6530:  25%|##5       | 2/8 [00:01<00:02,  2.16it/s]epoch 0, loss: 1.4081, bpr: 0.6530:  38%|###7      | 3/8 [00:01<00:02,  2.47it/s]epoch 0, loss: 1.3878, bpr: 0.6364:  38%|###7      | 3/8 [00:01<00:02,  2.47it/s]epoch 0, loss: 1.3878, bpr: 0.6364:  50%|#####     | 4/8 [00:01<00:01,  2.75it/s]epoch 0, loss: 1.2920, bpr: 0.6137:  50%|#####     | 4/8 [00:01<00:01,  2.75it/s]epoch 0, loss: 1.2920, bpr: 0.6137:  62%|######2   | 5/8 [00:01<00:01,  2.88it/s]epoch 0, loss: 1.2276, bpr: 0.5880:  62%|######2   | 5/8 [00:02<00:01,  2.88it/s]epoch 0, loss: 1.2276, bpr: 0.5880:  75%|#######5  | 6/8 [00:02<00:00,  3.01it/s]epoch 0, loss: 1.1944, bpr: 0.5661:  75%|#######5  | 6/8 [00:02<00:00,  3.01it/s]epoch 0, loss: 1.1944, bpr: 0.5661:  88%|########7 | 7/8 [00:02<00:00,  3.12it/s]epoch 0, loss: 1.1783, bpr: 0.5620:  88%|########7 | 7/8 [00:02<00:00,  3.12it/s]epoch 0, loss: 1.1783, bpr: 0.5620: 100%|##########| 8/8 [00:02<00:00,  2.99it/s]epoch 0, loss: 1.1783, bpr: 0.5620: 100%|##########| 8/8 [00:02<00:00,  2.74it/s]
+epoch 0 | train 1.3666 | val 0.5493 | val_ndcg@20 0.01129 | r  | r_rep  | best epoch 0
+  0%|          | 0/8 [00:00<?, ?it/s]epoch 1, loss: 1.1337, bpr: 0.5356:   0%|          | 0/8 [00:00<?, ?it/s]epoch 1, loss: 1.1337, bpr: 0.5356:  12%|#2        | 1/8 [00:00<00:02,  2.40it/s]epoch 1, loss: 1.0764, bpr: 0.5247:  12%|#2        | 1/8 [00:00<00:02,  2.40it/s]epoch 1, loss: 1.0764, bpr: 0.5247:  25%|##5       | 2/8 [00:00<00:02,  2.62it/s]epoch 1, loss: 1.0675, bpr: 0.5110:  25%|##5       | 2/8 [00:01<00:02,  2.62it/s]epoch 1, loss: 1.0675, bpr: 0.5110:  38%|###7      | 3/8 [00:01<00:01,  2.84it/s]epoch 1, loss: 1.0374, bpr: 0.4962:  38%|###7      | 3/8 [00:01<00:01,  2.84it/s]epoch 1, loss: 1.0374, bpr: 0.4962:  50%|#####     | 4/8 [00:01<00:01,  2.94it/s]epoch 1, loss: 1.0069, bpr: 0.4859:  50%|#####     | 4/8 [00:01<00:01,  2.94it/s]epoch 1, loss: 1.0069, bpr: 0.4859:  62%|######2   | 5/8 [00:01<00:01,  2.96it/s]epoch 1, loss: 0.9721, bpr: 0.4814:  62%|######2   | 5/8 [00:02<00:01,  2.96it/s]epoch 1, loss: 0.9721, bpr: 0.4814:  75%|#######5  | 6/8 [00:02<00:00,  3.01it/s]epoch 1, loss: 0.9513, bpr: 0.4661:  75%|#######5  | 6/8 [00:02<00:00,  3.01it/s]epoch 1, loss: 0.9513, bpr: 0.4661:  88%|########7 | 7/8 [00:02<00:00,  2.55it/s]epoch 1, loss: 0.9691, bpr: 0.4691:  88%|########7 | 7/8 [00:03<00:00,  2.55it/s]epoch 1, loss: 0.9691, bpr: 0.4691: 100%|##########| 8/8 [00:03<00:00,  2.33it/s]epoch 1, loss: 0.9691, bpr: 0.4691: 100%|##########| 8/8 [00:03<00:00,  2.58it/s]
+epoch 1 | train 1.0268 | val 0.4803 | val_ndcg@20 0.02948 | r  | r_rep 0.9231129588964865 | best epoch 1
+  0%|          | 0/8 [00:00<?, ?it/s]epoch 2, loss: 0.9394, bpr: 0.4584:   0%|          | 0/8 [00:00<?, ?it/s]epoch 2, loss: 0.9394, bpr: 0.4584:  12%|#2        | 1/8 [00:00<00:03,  2.26it/s]epoch 2, loss: 0.9358, bpr: 0.4542:  12%|#2        | 1/8 [00:00<00:03,  2.26it/s]epoch 2, loss: 0.9358, bpr: 0.4542:  25%|##5       | 2/8 [00:00<00:02,  2.76it/s]epoch 2, loss: 0.9084, bpr: 0.4425:  25%|##5       | 2/8 [00:01<00:02,  2.76it/s]epoch 2, loss: 0.9084, bpr: 0.4425:  38%|###7      | 3/8 [00:01<00:02,  2.30it/s]epoch 2, loss: 0.8920, bpr: 0.4434:  38%|###7      | 3/8 [00:01<00:02,  2.30it/s]epoch 2, loss: 0.8920, bpr: 0.4434:  50%|#####     | 4/8 [00:01<00:01,  2.47it/s]epoch 2, loss: 0.8767, bpr: 0.4340:  50%|#####     | 4/8 [00:01<00:01,  2.47it/s]epoch 2, loss: 0.8767, bpr: 0.4340:  62%|######2   | 5/8 [00:01<00:01,  2.63it/s]epoch 2, loss: 0.8441, bpr: 0.4292:  62%|######2   | 5/8 [00:02<00:01,  2.63it/s]epoch 2, loss: 0.8441, bpr: 0.4292:  75%|#######5  | 6/8 [00:02<00:00,  2.79it/s]epoch 2, loss: 0.8606, bpr: 0.4252:  75%|#######5  | 6/8 [00:02<00:00,  2.79it/s]epoch 2, loss: 0.8606, bpr: 0.4252:  88%|########7 | 7/8 [00:02<00:00,  2.84it/s]epoch 2, loss: 0.8672, bpr: 0.4187:  88%|########7 | 7/8 [00:02<00:00,  2.84it/s]epoch 2, loss: 0.8672, bpr: 0.4187: 100%|##########| 8/8 [00:02<00:00,  2.78it/s]epoch 2, loss: 0.8672, bpr: 0.4187: 100%|##########| 8/8 [00:03<00:00,  2.67it/s]
+epoch 2 | train 0.8906 | val 0.4425 | val_ndcg@20 0.04077 | r  | r_rep 0.9863385287840545 | best epoch 2
+  0%|          | 0/8 [00:00<?, ?it/s]epoch 3, loss: 0.8456, bpr: 0.4136:   0%|          | 0/8 [00:00<?, ?it/s]epoch 3, loss: 0.8456, bpr: 0.4136:  12%|#2        | 1/8 [00:00<00:03,  2.29it/s]epoch 3, loss: 0.8421, bpr: 0.4095:  12%|#2        | 1/8 [00:00<00:03,  2.29it/s]epoch 3, loss: 0.8421, bpr: 0.4095:  25%|##5       | 2/8 [00:00<00:02,  2.73it/s]epoch 3, loss: 0.8216, bpr: 0.4037:  25%|##5       | 2/8 [00:01<00:02,  2.73it/s]epoch 3, loss: 0.8216, bpr: 0.4037:  38%|###7      | 3/8 [00:01<00:02,  2.31it/s]epoch 3, loss: 0.8175, bpr: 0.3996:  38%|###7      | 3/8 [00:01<00:02,  2.31it/s]epoch 3, loss: 0.8175, bpr: 0.3996:  50%|#####     | 4/8 [00:01<00:01,  2.18it/s]epoch 3, loss: 0.8168, bpr: 0.3949:  50%|#####     | 4/8 [00:02<00:01,  2.18it/s]epoch 3, loss: 0.8168, bpr: 0.3949:  62%|######2   | 5/8 [00:02<00:01,  2.37it/s]epoch 3, loss: 0.8082, bpr: 0.3944:  62%|######2   | 5/8 [00:02<00:01,  2.37it/s]epoch 3, loss: 0.8082, bpr: 0.3944:  75%|#######5  | 6/8 [00:02<00:00,  2.46it/s]epoch 3, loss: 0.7799, bpr: 0.3886:  75%|#######5  | 6/8 [00:02<00:00,  2.46it/s]epoch 3, loss: 0.7799, bpr: 0.3886:  88%|########7 | 7/8 [00:02<00:00,  2.37it/s]epoch 3, loss: 0.8057, bpr: 0.3941:  88%|########7 | 7/8 [00:03<00:00,  2.37it/s]epoch 3, loss: 0.8057, bpr: 0.3941: 100%|##########| 8/8 [00:03<00:00,  2.44it/s]epoch 3, loss: 0.8057, bpr: 0.3941: 100%|##########| 8/8 [00:03<00:00,  2.40it/s]
+epoch 3 | train 0.8172 | val 0.4198 | val_ndcg@20 0.04852 | r  | r_rep 0.9887601239018495 | best epoch 3
+  0%|          | 0/8 [00:00<?, ?it/s]epoch 4, loss: 0.8016, bpr: 0.3901:   0%|          | 0/8 [00:00<?, ?it/s]epoch 4, loss: 0.8016, bpr: 0.3901:  12%|#2        | 1/8 [00:00<00:03,  2.26it/s]epoch 4, loss: 0.7941, bpr: 0.3852:  12%|#2        | 1/8 [00:00<00:03,  2.26it/s]epoch 4, loss: 0.7941, bpr: 0.3852:  25%|##5       | 2/8 [00:00<00:02,  2.64it/s]epoch 4, loss: 0.7792, bpr: 0.3798:  25%|##5       | 2/8 [00:01<00:02,  2.64it/s]epoch 4, loss: 0.7792, bpr: 0.3798:  38%|###7      | 3/8 [00:01<00:01,  2.56it/s]epoch 4, loss: 0.7720, bpr: 0.3825:  38%|###7      | 3/8 [00:01<00:01,  2.56it/s]epoch 4, loss: 0.7720, bpr: 0.3825:  50%|#####     | 4/8 [00:01<00:01,  2.45it/s]epoch 4, loss: 0.7660, bpr: 0.3774:  50%|#####     | 4/8 [00:01<00:01,  2.45it/s]epoch 4, loss: 0.7660, bpr: 0.3774:  62%|######2   | 5/8 [00:01<00:01,  2.68it/s]epoch 4, loss: 0.7467, bpr: 0.3734:  62%|######2   | 5/8 [00:02<00:01,  2.68it/s]epoch 4, loss: 0.7467, bpr: 0.3734:  75%|#######5  | 6/8 [00:02<00:00,  2.69it/s]epoch 4, loss: 0.7509, bpr: 0.3755:  75%|#######5  | 6/8 [00:02<00:00,  2.69it/s]epoch 4, loss: 0.7509, bpr: 0.3755:  88%|########7 | 7/8 [00:02<00:00,  2.78it/s]epoch 4, loss: 0.7782, bpr: 0.3745:  88%|########7 | 7/8 [00:03<00:00,  2.78it/s]epoch 4, loss: 0.7782, bpr: 0.3745: 100%|##########| 8/8 [00:03<00:00,  2.72it/s]epoch 4, loss: 0.7782, bpr: 0.3745: 100%|##########| 8/8 [00:03<00:00,  2.65it/s]
+epoch 4 | train 0.7736 | val 0.4054 | val_ndcg@20 0.05413 | r  | r_rep 0.9917361202783129 | best epoch 4
+  0%|          | 0/8 [00:00<?, ?it/s]epoch 5, loss: 0.7588, bpr: 0.3748:   0%|          | 0/8 [00:00<?, ?it/s]epoch 5, loss: 0.7588, bpr: 0.3748:  12%|#2        | 1/8 [00:00<00:03,  1.80it/s]epoch 5, loss: 0.7490, bpr: 0.3730:  12%|#2        | 1/8 [00:00<00:03,  1.80it/s]epoch 5, loss: 0.7490, bpr: 0.3730:  25%|##5       | 2/8 [00:00<00:02,  2.28it/s]epoch 5, loss: 0.7398, bpr: 0.3650:  25%|##5       | 2/8 [00:01<00:02,  2.28it/s]epoch 5, loss: 0.7398, bpr: 0.3650:  38%|###7      | 3/8 [00:01<00:01,  2.66it/s]epoch 5, loss: 0.7385, bpr: 0.3641:  38%|###7      | 3/8 [00:01<00:01,  2.66it/s]epoch 5, loss: 0.7385, bpr: 0.3641:  50%|#####     | 4/8 [00:01<00:01,  2.31it/s]epoch 5, loss: 0.7399, bpr: 0.3682:  50%|#####     | 4/8 [00:02<00:01,  2.31it/s]epoch 5, loss: 0.7399, bpr: 0.3682:  62%|######2   | 5/8 [00:02<00:01,  2.47it/s]epoch 5, loss: 0.7178, bpr: 0.3609:  62%|######2   | 5/8 [00:02<00:01,  2.47it/s]epoch 5, loss: 0.7178, bpr: 0.3609:  75%|#######5  | 6/8 [00:02<00:00,  2.66it/s]epoch 5, loss: 0.7101, bpr: 0.3579:  75%|#######5  | 6/8 [00:02<00:00,  2.66it/s]epoch 5, loss: 0.7101, bpr: 0.3579:  88%|########7 | 7/8 [00:02<00:00,  2.79it/s]epoch 5, loss: 0.7178, bpr: 0.3587:  88%|########7 | 7/8 [00:03<00:00,  2.79it/s]epoch 5, loss: 0.7178, bpr: 0.3587: 100%|##########| 8/8 [00:03<00:00,  2.43it/s]epoch 5, loss: 0.7178, bpr: 0.3587: 100%|##########| 8/8 [00:03<00:00,  2.45it/s]
+epoch 5 | train 0.7340 | val 0.3951 | val_ndcg@20 0.05803 | r  | r_rep 0.994661110176626 | best epoch 5
+  0%|          | 0/8 [00:00<?, ?it/s]epoch 6, loss: 0.7171, bpr: 0.3594:   0%|          | 0/8 [00:00<?, ?it/s]epoch 6, loss: 0.7171, bpr: 0.3594:  12%|#2        | 1/8 [00:00<00:03,  2.30it/s]epoch 6, loss: 0.7194, bpr: 0.3555:  12%|#2        | 1/8 [00:00<00:03,  2.30it/s]epoch 6, loss: 0.7194, bpr: 0.3555:  25%|##5       | 2/8 [00:00<00:02,  2.76it/s]epoch 6, loss: 0.7065, bpr: 0.3576:  25%|##5       | 2/8 [00:01<00:02,  2.76it/s]epoch 6, loss: 0.7065, bpr: 0.3576:  38%|###7      | 3/8 [00:01<00:02,  2.31it/s]epoch 6, loss: 0.7103, bpr: 0.3517:  38%|###7      | 3/8 [00:01<00:02,  2.31it/s]epoch 6, loss: 0.7103, bpr: 0.3517:  50%|#####     | 4/8 [00:01<00:01,  2.49it/s]epoch 6, loss: 0.6993, bpr: 0.3468:  50%|#####     | 4/8 [00:01<00:01,  2.49it/s]epoch 6, loss: 0.6993, bpr: 0.3468:  62%|######2   | 5/8 [00:01<00:01,  2.66it/s]epoch 6, loss: 0.6801, bpr: 0.3445:  62%|######2   | 5/8 [00:02<00:01,  2.66it/s]epoch 6, loss: 0.6801, bpr: 0.3445:  75%|#######5  | 6/8 [00:02<00:00,  2.80it/s]epoch 6, loss: 0.6970, bpr: 0.3530:  75%|#######5  | 6/8 [00:02<00:00,  2.80it/s]epoch 6, loss: 0.6970, bpr: 0.3530:  88%|########7 | 7/8 [00:02<00:00,  2.45it/s]epoch 6, loss: 0.7021, bpr: 0.3476:  88%|########7 | 7/8 [00:03<00:00,  2.45it/s]epoch 6, loss: 0.7021, bpr: 0.3476: 100%|##########| 8/8 [00:03<00:00,  2.28it/s]epoch 6, loss: 0.7021, bpr: 0.3476: 100%|##########| 8/8 [00:03<00:00,  2.43it/s]
+epoch 6 | train 0.7040 | val 0.3865 | val_ndcg@20 0.06078 | r  | r_rep 0.9963405621306092 | best epoch 6
+Early stopping triggered at epoch 6 (es_type=ES2)
+{
+  "scenario": "S3-CL",
+  "scenario_tag": "S3-CL-ES2",
+  "dataset": "Youshu",
+  "seed": 2022,
+  "es_type": "ES2",
+  "student_variant": "cl",
+  "kd": true,
+  "checkpoint": "savamodel\\Youshu\\student_cl_S3-CL-ES2_seed2022.pt",
+  "stop_epoch": 6,
+  "best_epoch": 6,
+  "best_val_ndcg20": 0.06077795876325406,
+  "best_val": {
+    "recall": {
+      "20": 0.13539604658853285,
+      "40": 0.21434862060134335
+    },
+    "ndcg": {
+      "20": 0.06077795876325406,
+      "40": 0.07913692483389527
+    }
+  },
+  "best_test": {
+    "recall": {
+      "20": 0.14516429121166358,
+      "40": 0.22068866550539668
+    },
+    "ndcg": {
+      "20": 0.0728466966016021,
+      "40": 0.09347468173435387
+    }
+  },
+  "num_params": 1458560,
+  "efficiency": {
+    "avg_epoch_time_s": 3.1669393666719166,
+    "total_train_time_s": 19.0016362000315,
+    "total_eval_time_s": 26.693923999962863,
+    "epochs_timed": 6,
+    "peak_memory_gb": 0.3690152168273926
+  }
+}

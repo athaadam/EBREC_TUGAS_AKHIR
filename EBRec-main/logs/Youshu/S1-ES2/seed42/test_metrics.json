@@ -1,0 +1,41 @@
+{
+  "scenario": "S1",
+  "scenario_tag": "S1-ES2",
+  "dataset": "Youshu",
+  "seed": 42,
+  "es_type": "ES2",
+  "student_variant": null,
+  "kd": false,
+  "checkpoint": "checkpoints\\Youshu\\EBRec\\model\\S1-ES2_seed42",
+  "stop_epoch": 5,
+  "best_epoch": 5,
+  "best_val_ndcg20": 0.07274609121288468,
+  "best_val": {
+    "recall": {
+      "20": 0.15452909324571223,
+      "40": 0.2343321681304653
+    },
+    "ndcg": {
+      "20": 0.07274609121288468,
+      "40": 0.09115273648720007
+    }
+  },
+  "best_test": {
+    "recall": {
+      "20": 0.15534530696372562,
+      "40": 0.2368887862308318
+    },
+    "ndcg": {
+      "20": 0.08263292792843338,
+      "40": 0.10456904352980315
+    }
+  },
+  "num_params": 2917120,
+  "efficiency": {
+    "avg_epoch_time_s": 3.331107759993756,
+    "total_train_time_s": 16.65553879996878,
+    "total_eval_time_s": 25.158467799948994,
+    "epochs_timed": 5,
+    "peak_memory_gb": 0.38915538787841797
+  }
+}

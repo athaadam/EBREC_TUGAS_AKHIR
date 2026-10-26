@@ -1,0 +1,348 @@
+{
+  "dataset": "Youshu",
+  "updated": "2026-10-20 17:25:52",
+  "runs": [
+    {
+      "run": "S0",
+      "seed": 2022,
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "run": "S1-ES1",
+      "seed": 2022,
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "run": "S1-ES2",
+      "seed": 2022,
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "run": "S1-ES3",
+      "seed": 2022,
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "run": "S2-CL",
+      "seed": 2022,
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "run": "S2-LGN",
+      "seed": 2022,
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "run": "S2-GNN",
+      "seed": 2022,
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "run": "S3-CL-ES1",
+      "seed": 2022,
+      "status": "done",
+      "seconds": 754.3
+    },
+    {
+      "run": "S3-CL-ES2",
+      "seed": 2022,
+      "status": "done",
+      "seconds": 56.3
+    },
+    {
+      "run": "S3-CL-ES3",
+      "seed": 2022,
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "run": "S3-LGN-ES1",
+      "seed": 2022,
+      "status": "done",
+      "seconds": 735.7
+    },
+    {
+      "run": "S3-LGN-ES2",
+      "seed": 2022,
+      "status": "done",
+      "seconds": 55.5
+    },
+    {
+      "run": "S3-LGN-ES3",
+      "seed": 2022,
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "run": "S3-GNN-ES1",
+      "seed": 2022,
+      "status": "done",
+      "seconds": 605.4
+    },
+    {
+      "run": "S3-GNN-ES2",
+      "seed": 2022,
+      "status": "done",
+      "seconds": 50.9
+    },
+    {
+      "run": "S3-GNN-ES3",
+      "seed": 2022,
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "run": "C-CL",
+      "seed": 2022,
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "run": "C-LGN",
+      "seed": 2022,
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "run": "C-GNN",
+      "seed": 2022,
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "run": "S0",
+      "seed": 1,
+      "status": "done",
+      "seconds": 890.7
+    },
+    {
+      "run": "S1-ES1",
+      "seed": 1,
+      "status": "done",
+      "seconds": 754.7
+    },
+    {
+      "run": "S1-ES2",
+      "seed": 1,
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "run": "S1-ES3",
+      "seed": 1,
+      "status": "done",
+      "seconds": 585.2
+    },
+    {
+      "run": "S2-CL",
+      "seed": 1,
+      "status": "done",
+      "seconds": 875.1
+    },
+    {
+      "run": "S2-LGN",
+      "seed": 1,
+      "status": "done",
+      "seconds": 869.4
+    },
+    {
+      "run": "S2-GNN",
+      "seed": 1,
+      "status": "done",
+      "seconds": 832.4
+    },
+    {
+      "run": "S3-CL-ES1",
+      "seed": 1,
+      "status": "done",
+      "seconds": 865.3
+    },
+    {
+      "run": "S3-CL-ES2",
+      "seed": 1,
+      "status": "done",
+      "seconds": 76.0
+    },
+    {
+      "run": "S3-CL-ES3",
+      "seed": 1,
+      "status": "done",
+      "seconds": 253.5
+    },
+    {
+      "run": "S3-LGN-ES1",
+      "seed": 1,
+      "status": "done",
+      "seconds": 856.4
+    },
+    {
+      "run": "S3-LGN-ES2",
+      "seed": 1,
+      "status": "done",
+      "seconds": 51.6
+    },
+    {
+      "run": "S3-LGN-ES3",
+      "seed": 1,
+      "status": "done",
+      "seconds": 588.1
+    },
+    {
+      "run": "S3-GNN-ES1",
+      "seed": 1,
+      "status": "done",
+      "seconds": 784.6
+    },
+    {
+      "run": "S3-GNN-ES2",
+      "seed": 1,
+      "status": "done",
+      "seconds": 47.9
+    },
+    {
+      "run": "S3-GNN-ES3",
+      "seed": 1,
+      "status": "done",
+      "seconds": 251.7
+    },
+    {
+      "run": "C-CL",
+      "seed": 1,
+      "status": "done",
+      "seconds": 773.0
+    },
+    {
+      "run": "C-LGN",
+      "seed": 1,
+      "status": "done",
+      "seconds": 705.4
+    },
+    {
+      "run": "C-GNN",
+      "seed": 1,
+      "status": "done",
+      "seconds": 709.9
+    },
+    {
+      "run": "S0",
+      "seed": 42,
+      "status": "done",
+      "seconds": 667.1
+    },
+    {
+      "run": "S1-ES1",
+      "seed": 42,
+      "status": "done",
+      "seconds": 29900.7
+    },
+    {
+      "run": "S1-ES2",
+      "seed": 42,
+      "status": "done",
+      "seconds": 57.6
+    },
+    {
+      "run": "S1-ES3",
+      "seed": 42,
+      "status": "done",
+      "seconds": 501.0
+    },
+    {
+      "run": "S2-CL",
+      "seed": 42,
+      "status": "done",
+      "seconds": 813.3
+    },
+    {
+      "run": "S2-LGN",
+      "seed": 42,
+      "status": "done",
+      "seconds": 902.3
+    },
+    {
+      "run": "S2-GNN",
+      "seed": 42,
+      "status": "done",
+      "seconds": 890.7
+    },
+    {
+      "run": "S3-CL-ES1",
+      "seed": 42,
+      "status": "done",
+      "seconds": 843.0
+    },
+    {
+      "run": "S3-CL-ES2",
+      "seed": 42,
+      "status": "done",
+      "seconds": 65.3
+    },
+    {
+      "run": "S3-CL-ES3",
+      "seed": 42,
+      "status": "done",
+      "seconds": 409.4
+    },
+    {
+      "run": "S3-LGN-ES1",
+      "seed": 42,
+      "status": "done",
+      "seconds": 736.8
+    },
+    {
+      "run": "S3-LGN-ES2",
+      "seed": 42,
+      "status": "done",
+      "seconds": 60.1
+    },
+    {
+      "run": "S3-LGN-ES3",
+      "seed": 42,
+      "status": "done",
+      "seconds": 776.9
+    },
+    {
+      "run": "S3-GNN-ES1",
+      "seed": 42,
+      "status": "done",
+      "seconds": 900.9
+    },
+    {
+      "run": "S3-GNN-ES2",
+      "seed": 42,
+      "status": "done",
+      "seconds": 50.7
+    },
+    {
+      "run": "S3-GNN-ES3",
+      "seed": 42,
+      "status": "done",
+      "seconds": 374.8
+    },
+    {
+      "run": "C-CL",
+      "seed": 42,
+      "status": "done",
+      "seconds": 754.2
+    },
+    {
+      "run": "C-LGN",
+      "seed": 42,
+      "status": "done",
+      "seconds": 707.1
+    },
+    {
+      "run": "C-GNN",
+      "seed": 42,
+      "status": "done",
+      "seconds": 716.2
+    }
+  ]
+}

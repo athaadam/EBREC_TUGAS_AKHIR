@@ -1,0 +1,81 @@
+{
+  "data_path": "./datasets",
+  "batch_size_train": 4096,
+  "batch_size_test": 4096,
+  "topk": [
+    20,
+    40
+  ],
+  "neg_num": 1,
+  "aug_type": "ED",
+  "ed_interval": 1,
+  "embedding_sizes": [
+    64
+  ],
+  "num_layerss": [
+    1
+  ],
+  "item_level_ratios": [
+    0.6
+  ],
+  "bundle_level_ratios": [
+    0.4
+  ],
+  "bundle_agg_ratios": [
+    0.1
+  ],
+  "lrs": [
+    0.001
+  ],
+  "l2_regs": [
+    0.0001
+  ],
+  "c_lambdas": [
+    0.03
+  ],
+  "c_temps": [
+    0.24
+  ],
+  "epochs": 100,
+  "test_interval": 1,
+  "enhance": "/lightgclyoushu_result30.npy",
+  "weight": 1,
+  "num_workers": 0,
+  "student_variant": "lightgcn",
+  "student_embedding_size": 32,
+  "student_num_layers": 1,
+  "gnn_type": "GCN",
+  "gnn_activation": "LeakyReLU",
+  "student_lambda_cl": null,
+  "teacher_cache": null,
+  "kd_alpha": 1.0,
+  "kd_beta": 1.0,
+  "kd_rho": 0.25,
+  "kd_m": 256,
+  "kd_use_feat": true,
+  "kd_use_rel": true,
+  "kd_rel_entity": "both",
+  "es_type": "ES1",
+  "es_window": 5,
+  "es_tau": 0.5,
+  "es_tau_rep": 0.99,
+  "es_delta": 0.0,
+  "es_patience": 3,
+  "dataset": "Youshu",
+  "model": "EBRec",
+  "gpu": "0",
+  "info": "",
+  "scenario": "S3-LGN",
+  "seed": 1,
+  "num_users": 8039,
+  "num_bundles": 4771,
+  "num_items": 32770,
+  "l2_reg": 0.0001,
+  "embedding_size": 64,
+  "item_level_ratio": 0.6,
+  "bundle_level_ratio": 0.4,
+  "bundle_agg_ratio": 0.1,
+  "num_layers": 1,
+  "c_lambda": 0.03,
+  "c_temp": 0.24
+}

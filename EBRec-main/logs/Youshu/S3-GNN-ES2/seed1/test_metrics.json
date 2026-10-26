@@ -1,0 +1,41 @@
+{
+  "scenario": "S3-GNN",
+  "scenario_tag": "S3-GNN-ES2",
+  "dataset": "Youshu",
+  "seed": 1,
+  "es_type": "ES2",
+  "student_variant": "gnn",
+  "kd": true,
+  "checkpoint": "savamodel\\Youshu\\student_gnn_S3-GNN-ES2_seed1.pt",
+  "stop_epoch": 3,
+  "best_epoch": 1,
+  "best_val_ndcg20": 0.03222658699450762,
+  "best_val": {
+    "recall": {
+      "20": 0.08602474170103393,
+      "40": 0.13562322154404466
+    },
+    "ndcg": {
+      "20": 0.03222658699450762,
+      "40": 0.04369872113505341
+    }
+  },
+  "best_test": {
+    "recall": {
+      "20": 0.08282227305070336,
+      "40": 0.13515571163650622
+    },
+    "ndcg": {
+      "20": 0.03484580661042714,
+      "40": 0.04876230181210264
+    }
+  },
+  "num_params": 1460672,
+  "efficiency": {
+    "avg_epoch_time_s": 3.397803766662643,
+    "total_train_time_s": 10.193411299987929,
+    "total_eval_time_s": 21.055154200003017,
+    "epochs_timed": 3,
+    "peak_memory_gb": 0.36941099166870117
+  }
+}

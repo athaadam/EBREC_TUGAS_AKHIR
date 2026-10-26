@@ -1,0 +1,41 @@
+{
+  "scenario": "S3-CL",
+  "scenario_tag": "S3-CL-ES3",
+  "dataset": "Youshu",
+  "seed": 1,
+  "es_type": "ES3",
+  "student_variant": "cl",
+  "kd": true,
+  "checkpoint": "savamodel\\Youshu\\student_cl_S3-CL-ES3_seed1.pt",
+  "stop_epoch": 27,
+  "best_epoch": 24,
+  "best_val_ndcg20": 0.08793110539680318,
+  "best_val": {
+    "recall": {
+      "20": 0.18498327442825385,
+      "40": 0.2703801110291167
+    },
+    "ndcg": {
+      "20": 0.08793110539680318,
+      "40": 0.10787285240407972
+    }
+  },
+  "best_test": {
+    "recall": {
+      "20": 0.19228690747837635,
+      "40": 0.28153948898289644
+    },
+    "ndcg": {
+      "20": 0.10500417943337594,
+      "40": 0.12919008719755934
+    }
+  },
+  "num_params": 1458560,
+  "efficiency": {
+    "avg_epoch_time_s": 3.5649136962989965,
+    "total_train_time_s": 96.25266980007291,
+    "total_eval_time_s": 140.49680700007593,
+    "epochs_timed": 27,
+    "peak_memory_gb": 0.36972904205322266
+  }
+}

@@ -1,0 +1,45 @@
+load config file done!
+>>>>>>>>>>B-I statistics>>>>>>>>>>
+Average interactions 37.02934265136719
+Non-zero rows 1.0
+Non-zero columns 0.8566981995727799
+Matrix density 0.0011299769286862884
+>>>>>>>>>>U-I statistics>>>>>>>>>>
+Average interactions 17.230377197265625
+Non-zero rows 0.9958950118173903
+Non-zero columns 0.641867561794324
+Matrix density 0.0005257972814327529
+>>>>>>>>>>U-B statistics in train>>>>>>>>>>
+Average interactions 4.281129360198975
+Non-zero rows 0.3680806070406767
+Non-zero columns 0.8645986166422134
+Matrix density 0.0008973233061660289
+>>>>>>>>>>U-B statistics in tune>>>>>>>>>>
+Average interactions 0.6454783082008362
+Non-zero rows 0.3680806070406767
+Non-zero columns 0.34835464263257176
+Matrix density 0.00013529203381263145
+>>>>>>>>>>U-B statistics in test>>>>>>>>>>
+Average interactions 1.2123398780822754
+Non-zero rows 0.3680806070406767
+Non-zero columns 0.5017815971494446
+Matrix density 0.0002541060245785134
+{'data_path': './datasets', 'batch_size_train': 4096, 'batch_size_test': 4096, 'topk': [20, 40], 'neg_num': 1, 'aug_type': 'ED', 'ed_interval': 1, 'embedding_sizes': [64], 'num_layerss': [1], 'item_level_ratios': [0.6], 'bundle_level_ratios': [0.4], 'bundle_agg_ratios': [0.1], 'lrs': [0.001], 'l2_regs': [0.0001], 'c_lambdas': [0.03], 'c_temps': [0.24], 'epochs': 100, 'test_interval': 1, 'enhance': '/lightgclyoushu_result30.npy', 'weight': 1, 'dataset': 'Youshu', 'model': 'EBRec', 'gpu': '0', 'info': '', 'num_users': 8039, 'num_bundles': 4771, 'num_items': 32770, 'device': device(type='cuda', index=0)}
+2026-10-16 15:35:08, epoch_0, Top_20, Val:  recall: 0.058182, ndcg: 0.025944
+2026-10-16 15:35:08, epoch_0, Top_20, Test: recall: 0.063323, ndcg: 0.033650
+2026-10-16 15:35:08, epoch_0, Top_40, Val:  recall: 0.109481, ndcg: 0.038066
+2026-10-16 15:35:08, epoch_0, Top_40, Test: recall: 0.111336, ndcg: 0.047314
+top20 as the final evaluation standard
+2026-10-16 15:35:08, Best in epoch 0, TOP 20: REC_V=0.05818, NDCG_V=0.02594
+2026-10-16 15:35:08, Best in epoch 0, TOP 20: REC_T=0.06332, NDCG_T=0.03365
+2026-10-16 15:35:08, Best in epoch 0, TOP 40: REC_V=0.10948, NDCG_V=0.03807
+2026-10-16 15:35:08, Best in epoch 0, TOP 40: REC_T=0.11134, NDCG_T=0.04731
+2026-10-16 15:39:04, epoch_1, Top_20, Val:  recall: 0.075585, ndcg: 0.031818
+2026-10-16 15:39:04, epoch_1, Top_20, Test: recall: 0.083831, ndcg: 0.042115
+2026-10-16 15:39:04, epoch_1, Top_40, Val:  recall: 0.139120, ndcg: 0.046530
+2026-10-16 15:39:04, epoch_1, Top_40, Test: recall: 0.146168, ndcg: 0.059454
+top20 as the final evaluation standard
+2026-10-16 15:39:05, Best in epoch 1, TOP 20: REC_V=0.07559, NDCG_V=0.03182
+2026-10-16 15:39:05, Best in epoch 1, TOP 20: REC_T=0.08383, NDCG_T=0.04212
+2026-10-16 15:39:05, Best in epoch 1, TOP 40: REC_V=0.13912, NDCG_V=0.04653
+2026-10-16 15:39:05, Best in epoch 1, TOP 40: REC_T=0.14617, NDCG_T=0.05945

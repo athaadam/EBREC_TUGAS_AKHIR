@@ -1,0 +1,41 @@
+{
+  "scenario": "S3-CL",
+  "scenario_tag": "S3-CL-ES1",
+  "dataset": "Youshu",
+  "seed": 2022,
+  "es_type": "ES1",
+  "student_variant": "cl",
+  "kd": true,
+  "checkpoint": "savamodel\\Youshu\\student_cl_S3-CL-ES1_seed2022.pt",
+  "stop_epoch": 99,
+  "best_epoch": 99,
+  "best_val_ndcg20": 0.12269894985703046,
+  "best_val": {
+    "recall": {
+      "20": 0.24988600513990686,
+      "40": 0.34824787228846316
+    },
+    "ndcg": {
+      "20": 0.12269894985703046,
+      "40": 0.14530768463763888
+    }
+  },
+  "best_test": {
+    "recall": {
+      "20": 0.2528104327666917,
+      "40": 0.3494859433085502
+    },
+    "ndcg": {
+      "20": 0.14803556317854427,
+      "40": 0.17472041608031114
+    }
+  },
+  "num_params": 1458560,
+  "efficiency": {
+    "avg_epoch_time_s": 3.4387893353546546,
+    "total_train_time_s": 340.4401442001108,
+    "total_eval_time_s": 401.14418879986624,
+    "epochs_timed": 99,
+    "peak_memory_gb": 0.36978769302368164
+  }
+}

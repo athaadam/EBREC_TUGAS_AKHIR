@@ -1,0 +1,43 @@
+C:\Users\adam\AppData\Local\Programs\Python\Python314\Lib\site-packages\torch\utils\data\dataloader.py:431: UserWarning: This DataLoader will create 20 worker processes in total. Our suggested max number of worker in current system is 12 (`cpuset` is not taken into account), which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+C:\Users\adam\Documents\TUGAS AKHIR EBREC\EBRec-main\models\EBRec.py:44: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_new.cpp:655.)
+  graph = torch.sparse.FloatTensor(torch.LongTensor(indices), torch.FloatTensor(values), torch.Size(graph.shape))
+C:\Users\adam\AppData\Local\Programs\Python\Python314\Lib\site-packages\torch\utils\data\dataloader.py:437: UserWarning: This DataLoader will create 20 worker processes in total. Our suggested max number of worker in current system is 12 (`cpuset` is not taken into account), which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+  0%|          | 0/8 [00:00<?, ?it/s]epoch: 0, loss: 0.9188, bpr_loss: 0.6711, c_loss: 8.2565:   0%|          | 0/8 [00:01<?, ?it/s]epoch: 0, loss: 0.9188, bpr_loss: 0.6711, c_loss: 8.2565:  12%|#2        | 1/8 [00:01<00:11,  1.71s/it]epoch: 0, loss: 0.8973, bpr_loss: 0.6608, c_loss: 7.8830:  12%|#2        | 1/8 [00:01<00:11,  1.71s/it]epoch: 0, loss: 0.8670, bpr_loss: 0.6416, c_loss: 7.5161:  12%|#2        | 1/8 [00:01<00:11,  1.71s/it]epoch: 0, loss: 0.8670, bpr_loss: 0.6416, c_loss: 7.5161:  38%|###7      | 3/8 [00:01<00:02,  1.99it/s]epoch: 0, loss: 0.8456, bpr_loss: 0.6285, c_loss: 7.2380:  38%|###7      | 3/8 [00:01<00:02,  1.99it/s]epoch: 0, loss: 0.8206, bpr_loss: 0.6103, c_loss: 7.0090:  38%|###7      | 3/8 [00:02<00:02,  1.99it/s]epoch: 0, loss: 0.8206, bpr_loss: 0.6103, c_loss: 7.0090:  62%|######2   | 5/8 [00:02<00:00,  3.52it/s]epoch: 0, loss: 0.7963, bpr_loss: 0.5900, c_loss: 6.8771:  62%|######2   | 5/8 [00:02<00:00,  3.52it/s]epoch: 0, loss: 0.7747, bpr_loss: 0.5723, c_loss: 6.7451:  62%|######2   | 5/8 [00:02<00:00,  3.52it/s]epoch: 0, loss: 0.7747, bpr_loss: 0.5723, c_loss: 6.7451:  88%|########7 | 7/8 [00:02<00:00,  5.11it/s]epoch: 0, loss: 0.7894, bpr_loss: 0.5661, c_loss: 7.4431:  88%|########7 | 7/8 [00:02<00:00,  5.11it/s]epoch: 0, loss: 0.7894, bpr_loss: 0.5661, c_loss: 7.4431:  88%|########7 | 7/8 [00:20<00:00,  5.11it/s]epoch: 0, loss: 0.7894, bpr_loss: 0.5661, c_loss: 7.4431: 100%|##########| 8/8 [02:40<00:00, 36.88s/it]epoch: 0, loss: 0.7894, bpr_loss: 0.5661, c_loss: 7.4431: 100%|##########| 8/8 [02:43<00:00, 20.49s/it]
+  0%|          | 0/8 [00:00<?, ?it/s]epoch: 1, loss: 0.7592, bpr_loss: 0.5389, c_loss: 7.3453:   0%|          | 0/8 [00:00<?, ?it/s]epoch: 1, loss: 0.7592, bpr_loss: 0.5389, c_loss: 7.3453:  12%|#2        | 1/8 [00:00<00:05,  1.27it/s]epoch: 1, loss: 0.7399, bpr_loss: 0.5223, c_loss: 7.2520:  12%|#2        | 1/8 [00:00<00:05,  1.27it/s]epoch: 1, loss: 0.7154, bpr_loss: 0.5000, c_loss: 7.1798:  12%|#2        | 1/8 [00:00<00:05,  1.27it/s]epoch: 1, loss: 0.7154, bpr_loss: 0.5000, c_loss: 7.1798:  38%|###7      | 3/8 [00:00<00:01,  3.78it/s]epoch: 1, loss: 0.6906, bpr_loss: 0.4769, c_loss: 7.1251:  38%|###7      | 3/8 [00:01<00:01,  3.78it/s]epoch: 1, loss: 0.6758, bpr_loss: 0.4634, c_loss: 7.0809:  38%|###7      | 3/8 [00:01<00:01,  3.78it/s]epoch: 1, loss: 0.6758, bpr_loss: 0.4634, c_loss: 7.0809:  62%|######2   | 5/8 [00:01<00:00,  5.92it/s]epoch: 1, loss: 0.6634, bpr_loss: 0.4520, c_loss: 7.0440:  62%|######2   | 5/8 [00:01<00:00,  5.92it/s]epoch: 1, loss: 0.6437, bpr_loss: 0.4334, c_loss: 7.0095:  62%|######2   | 5/8 [00:01<00:00,  5.92it/s]epoch: 1, loss: 0.6437, bpr_loss: 0.4334, c_loss: 7.0095:  88%|########7 | 7/8 [00:01<00:00,  7.68it/s]epoch: 1, loss: 0.6492, bpr_loss: 0.4319, c_loss: 7.2430:  88%|########7 | 7/8 [00:01<00:00,  7.68it/s]epoch: 1, loss: 0.6492, bpr_loss: 0.4319, c_loss: 7.2430:  88%|########7 | 7/8 [00:14<00:00,  7.68it/s]epoch: 1, loss: 0.6492, bpr_loss: 0.4319, c_loss: 7.2430: 100%|##########| 8/8 [02:40<00:00, 37.17s/it]epoch: 1, loss: 0.6492, bpr_loss: 0.4319, c_loss: 7.2430: 100%|##########| 8/8 [02:44<00:00, 20.57s/it]
+  0%|          | 0/8 [00:00<?, ?it/s]epoch: 2, loss: 0.6487, bpr_loss: 0.4318, c_loss: 7.2307:   0%|          | 0/8 [00:00<?, ?it/s]epoch: 2, loss: 0.6487, bpr_loss: 0.4318, c_loss: 7.2307:  12%|#2        | 1/8 [00:00<00:04,  1.43it/s]epoch: 2, loss: 0.6321, bpr_loss: 0.4162, c_loss: 7.1973:  12%|#2        | 1/8 [00:00<00:04,  1.43it/s]epoch: 2, loss: 0.6233, bpr_loss: 0.4085, c_loss: 7.1603:  12%|#2        | 1/8 [00:00<00:04,  1.43it/s]epoch: 2, loss: 0.6233, bpr_loss: 0.4085, c_loss: 7.1603:  38%|###7      | 3/8 [00:00<00:01,  4.14it/s]epoch: 2, loss: 0.6118, bpr_loss: 0.3978, c_loss: 7.1318:  38%|###7      | 3/8 [00:00<00:01,  4.14it/s]epoch: 2, loss: 0.6096, bpr_loss: 0.3957, c_loss: 7.1277:  38%|###7      | 3/8 [00:01<00:01,  4.14it/s]epoch: 2, loss: 0.6096, bpr_loss: 0.3957, c_loss: 7.1277:  62%|######2   | 5/8 [00:01<00:00,  6.31it/s]epoch: 2, loss: 0.5930, bpr_loss: 0.3806, c_loss: 7.0810:  62%|######2   | 5/8 [00:01<00:00,  6.31it/s]epoch: 2, loss: 0.5932, bpr_loss: 0.3809, c_loss: 7.0767:  62%|######2   | 5/8 [00:01<00:00,  6.31it/s]epoch: 2, loss: 0.5932, bpr_loss: 0.3809, c_loss: 7.0767:  88%|########7 | 7/8 [00:01<00:00,  8.02it/s]epoch: 2, loss: 0.6014, bpr_loss: 0.3862, c_loss: 7.1730:  88%|########7 | 7/8 [00:01<00:00,  8.02it/s]epoch: 2, loss: 0.6014, bpr_loss: 0.3862, c_loss: 7.1730:  88%|########7 | 7/8 [00:17<00:00,  8.02it/s]Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=10932, pipe_handle=2628)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adam\AppData\Local\Programs\Python\Python314\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\adam\AppData\Local\Programs\Python\Python314\Lib\multiprocessing\spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adam\AppData\Local\Programs\Python\Python314\Lib\multiprocessing\spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adam\AppData\Local\Programs\Python\Python314\Lib\multiprocessing\spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\adam\Documents\TUGAS AKHIR EBREC\EBRec-main\train.py", line 26, in <module>
+    from tqdm import tqdm
+  File "C:\Users\adam\AppData\Local\Programs\Python\Python314\Lib\site-packages\tqdm\__init__.py", line 3, in <module>
+    from .cli import main  # TODO: remove in v5.0.0
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adam\AppData\Local\Programs\Python\Python314\Lib\site-packages\tqdm\cli.py", line 11, in <module>
+    from .version import __version__
+  File "C:\Users\adam\AppData\Local\Programs\Python\Python314\Lib\site-packages\tqdm\version.py", line 3, in <module>
+    from importlib.metadata import PackageNotFoundError, version
+  File "C:\Users\adam\AppData\Local\Programs\Python\Python314\Lib\importlib\metadata\__init__.py", line 23, in <module>
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1342, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 938, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 758, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 854, in get_code
+  File "<frozen importlib._bootstrap_external>", line 953, in get_data
+MemoryError

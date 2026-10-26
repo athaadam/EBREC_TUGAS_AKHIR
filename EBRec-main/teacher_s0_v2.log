@@ -1,0 +1,166 @@
+>>>>>>>>>>B-I statistics>>>>>>>>>>
+Average interactions 37.02934265136719
+Non-zero rows 1.0
+Non-zero columns 0.8566981995727799
+Matrix density 0.0011299769286862884
+>>>>>>>>>>U-I statistics>>>>>>>>>>
+Average interactions 17.230377197265625
+Non-zero rows 0.9958950118173903
+Non-zero columns 0.641867561794324
+Matrix density 0.0005257972814327529
+>>>>>>>>>>U-B statistics in train>>>>>>>>>>
+Average interactions 4.281129360198975
+Non-zero rows 0.3680806070406767
+Non-zero columns 0.8645986166422134
+Matrix density 0.0008973233061660289
+>>>>>>>>>>U-B statistics in tune>>>>>>>>>>
+Average interactions 0.6454783082008362
+Non-zero rows 0.3680806070406767
+Non-zero columns 0.34835464263257176
+Matrix density 0.00013529203381263145
+>>>>>>>>>>U-B statistics in test>>>>>>>>>>
+Average interactions 1.2123398780822754
+Non-zero rows 0.3680806070406767
+Non-zero columns 0.5017815971494446
+Matrix density 0.0002541060245785134
+{'data_path': './datasets', 'batch_size_train': 4096, 'batch_size_test': 4096, 'topk': [20, 40], 'neg_num': 1, 'aug_type': 'ED', 'ed_interval': 1, 'embedding_sizes': [64], 'num_layerss': [1], 'item_level_ratios': [0.6], 'bundle_level_ratios': [0.4], 'bundle_agg_ratios': [0.1], 'lrs': [0.001], 'l2_regs': [0.0001], 'c_lambdas': [0.03], 'c_temps': [0.24], 'epochs': 100, 'test_interval': 1, 'enhance': '/lightgclyoushu_result30.npy', 'weight': 1, 'num_workers': 0, 'student_variant': 'lightgcn', 'student_embedding_size': 32, 'student_num_layers': 1, 'gnn_type': 'GCN', 'gnn_activation': 'LeakyReLU', 'student_lambda_cl': None, 'teacher_cache': None, 'kd_alpha': 1.0, 'kd_beta': 1.0, 'kd_rho': 0.25, 'kd_m': 256, 'kd_use_feat': True, 'kd_use_rel': True, 'kd_rel_entity': 'both', 'es_type': 'none', 'es_window': 5, 'es_tau': 0.5, 'es_tau_rep': 0.99, 'es_delta': 0.0, 'es_patience': 3, 'dataset': 'Youshu', 'model': 'EBRec', 'gpu': '0', 'info': '', 'scenario': 'S0', 'seed': 2022, 'num_users': 8039, 'num_bundles': 4771, 'num_items': 32770, 'device': device(type='cuda', index=0)}
+epoch 0 | train 0.8390 | val 0.5676 | val_ndcg@20 0.02498 | r  | r_rep  | best epoch 0
+epoch 1 | train 0.6922 | val 0.4666 | val_ndcg@20 0.03184 | r  | r_rep  | best epoch 1
+epoch 2 | train 0.6155 | val 0.4214 | val_ndcg@20 0.03993 | r  | r_rep  | best epoch 2
+epoch 3 | train 0.5731 | val 0.3942 | val_ndcg@20 0.04903 | r  | r_rep  | best epoch 3
+epoch 4 | train 0.5469 | val 0.3750 | val_ndcg@20 0.05727 | r  | r_rep  | best epoch 4
+epoch 5 | train 0.5305 | val 0.3610 | val_ndcg@20 0.06528 | r  | r_rep  | best epoch 5
+epoch 6 | train 0.5151 | val 0.3512 | val_ndcg@20 0.07252 | r  | r_rep  | best epoch 6
+epoch 7 | train 0.5020 | val 0.3438 | val_ndcg@20 0.07631 | r  | r_rep  | best epoch 7
+epoch 8 | train 0.4951 | val 0.3387 | val_ndcg@20 0.07959 | r  | r_rep  | best epoch 8
+epoch 9 | train 0.4859 | val 0.3340 | val_ndcg@20 0.08277 | r  | r_rep  | best epoch 9
+epoch 10 | train 0.4797 | val 0.3296 | val_ndcg@20 0.08509 | r  | r_rep  | best epoch 10
+epoch 11 | train 0.4761 | val 0.3254 | val_ndcg@20 0.08857 | r  | r_rep  | best epoch 11
+epoch 12 | train 0.4692 | val 0.3220 | val_ndcg@20 0.09107 | r  | r_rep  | best epoch 12
+epoch 13 | train 0.4626 | val 0.3188 | val_ndcg@20 0.09260 | r  | r_rep  | best epoch 13
+epoch 14 | train 0.4582 | val 0.3157 | val_ndcg@20 0.09438 | r  | r_rep  | best epoch 14
+epoch 15 | train 0.4530 | val 0.3127 | val_ndcg@20 0.09490 | r  | r_rep  | best epoch 15
+epoch 16 | train 0.4509 | val 0.3100 | val_ndcg@20 0.09770 | r  | r_rep  | best epoch 16
+epoch 17 | train 0.4490 | val 0.3077 | val_ndcg@20 0.09941 | r  | r_rep  | best epoch 17
+epoch 18 | train 0.4469 | val 0.3057 | val_ndcg@20 0.10120 | r  | r_rep  | best epoch 18
+epoch 19 | train 0.4408 | val 0.3042 | val_ndcg@20 0.10412 | r  | r_rep  | best epoch 19
+epoch 20 | train 0.4370 | val 0.3034 | val_ndcg@20 0.10499 | r  | r_rep  | best epoch 20
+epoch 21 | train 0.4340 | val 0.3021 | val_ndcg@20 0.10602 | r  | r_rep  | best epoch 21
+epoch 22 | train 0.4322 | val 0.3006 | val_ndcg@20 0.10753 | r  | r_rep  | best epoch 22
+epoch 23 | train 0.4279 | val 0.2990 | val_ndcg@20 0.10664 | r  | r_rep  | best epoch 22
+epoch 24 | train 0.4279 | val 0.2980 | val_ndcg@20 0.10758 | r  | r_rep  | best epoch 24
+epoch 25 | train 0.4254 | val 0.2967 | val_ndcg@20 0.11002 | r  | r_rep  | best epoch 25
+epoch 26 | train 0.4227 | val 0.2956 | val_ndcg@20 0.11151 | r  | r_rep  | best epoch 26
+epoch 27 | train 0.4204 | val 0.2943 | val_ndcg@20 0.11271 | r  | r_rep  | best epoch 27
+epoch 28 | train 0.4164 | val 0.2933 | val_ndcg@20 0.11301 | r  | r_rep  | best epoch 28
+epoch 29 | train 0.4162 | val 0.2918 | val_ndcg@20 0.11469 | r  | r_rep  | best epoch 29
+epoch 30 | train 0.4142 | val 0.2907 | val_ndcg@20 0.11610 | r  | r_rep  | best epoch 30
+epoch 31 | train 0.4108 | val 0.2897 | val_ndcg@20 0.11577 | r  | r_rep  | best epoch 30
+epoch 32 | train 0.4095 | val 0.2890 | val_ndcg@20 0.11677 | r  | r_rep  | best epoch 32
+epoch 33 | train 0.4085 | val 0.2884 | val_ndcg@20 0.11774 | r  | r_rep  | best epoch 33
+epoch 34 | train 0.4048 | val 0.2877 | val_ndcg@20 0.11817 | r  | r_rep  | best epoch 34
+epoch 35 | train 0.4034 | val 0.2868 | val_ndcg@20 0.11814 | r  | r_rep  | best epoch 34
+epoch 36 | train 0.4004 | val 0.2858 | val_ndcg@20 0.11893 | r  | r_rep  | best epoch 36
+epoch 37 | train 0.3994 | val 0.2852 | val_ndcg@20 0.11994 | r  | r_rep  | best epoch 37
+epoch 38 | train 0.4002 | val 0.2842 | val_ndcg@20 0.12137 | r  | r_rep  | best epoch 38
+epoch 39 | train 0.3984 | val 0.2835 | val_ndcg@20 0.12081 | r  | r_rep  | best epoch 38
+epoch 40 | train 0.3953 | val 0.2824 | val_ndcg@20 0.12299 | r  | r_rep  | best epoch 40
+epoch 41 | train 0.3934 | val 0.2817 | val_ndcg@20 0.12175 | r  | r_rep  | best epoch 40
+epoch 42 | train 0.3911 | val 0.2808 | val_ndcg@20 0.12144 | r  | r_rep  | best epoch 40
+epoch 43 | train 0.3909 | val 0.2798 | val_ndcg@20 0.12190 | r  | r_rep  | best epoch 40
+epoch 44 | train 0.3895 | val 0.2789 | val_ndcg@20 0.12189 | r  | r_rep  | best epoch 40
+epoch 45 | train 0.3883 | val 0.2782 | val_ndcg@20 0.12254 | r  | r_rep  | best epoch 40
+epoch 46 | train 0.3868 | val 0.2778 | val_ndcg@20 0.12342 | r  | r_rep  | best epoch 46
+epoch 47 | train 0.3855 | val 0.2773 | val_ndcg@20 0.12414 | r  | r_rep  | best epoch 47
+epoch 48 | train 0.3833 | val 0.2768 | val_ndcg@20 0.12534 | r  | r_rep  | best epoch 48
+epoch 49 | train 0.3821 | val 0.2766 | val_ndcg@20 0.12557 | r  | r_rep  | best epoch 49
+epoch 50 | train 0.3792 | val 0.2764 | val_ndcg@20 0.12782 | r  | r_rep  | best epoch 50
+epoch 51 | train 0.3803 | val 0.2761 | val_ndcg@20 0.12843 | r  | r_rep  | best epoch 51
+epoch 52 | train 0.3785 | val 0.2754 | val_ndcg@20 0.12829 | r  | r_rep  | best epoch 51
+epoch 53 | train 0.3770 | val 0.2748 | val_ndcg@20 0.12801 | r  | r_rep  | best epoch 51
+epoch 54 | train 0.3748 | val 0.2741 | val_ndcg@20 0.12804 | r  | r_rep  | best epoch 51
+epoch 55 | train 0.3750 | val 0.2737 | val_ndcg@20 0.12951 | r  | r_rep  | best epoch 55
+epoch 56 | train 0.3745 | val 0.2735 | val_ndcg@20 0.12962 | r  | r_rep  | best epoch 56
+epoch 57 | train 0.3724 | val 0.2735 | val_ndcg@20 0.13017 | r  | r_rep  | best epoch 57
+epoch 58 | train 0.3705 | val 0.2734 | val_ndcg@20 0.13018 | r  | r_rep  | best epoch 58
+epoch 59 | train 0.3698 | val 0.2729 | val_ndcg@20 0.13019 | r  | r_rep  | best epoch 59
+epoch 60 | train 0.3697 | val 0.2722 | val_ndcg@20 0.13007 | r  | r_rep  | best epoch 59
+epoch 61 | train 0.3671 | val 0.2714 | val_ndcg@20 0.13083 | r  | r_rep  | best epoch 61
+epoch 62 | train 0.3675 | val 0.2706 | val_ndcg@20 0.13130 | r  | r_rep  | best epoch 62
+epoch 63 | train 0.3660 | val 0.2699 | val_ndcg@20 0.13141 | r  | r_rep  | best epoch 63
+epoch 64 | train 0.3659 | val 0.2697 | val_ndcg@20 0.13234 | r  | r_rep  | best epoch 64
+epoch 65 | train 0.3637 | val 0.2697 | val_ndcg@20 0.13194 | r  | r_rep  | best epoch 64
+epoch 66 | train 0.3632 | val 0.2697 | val_ndcg@20 0.13212 | r  | r_rep  | best epoch 64
+epoch 67 | train 0.3624 | val 0.2700 | val_ndcg@20 0.13220 | r  | r_rep  | best epoch 64
+epoch 68 | train 0.3619 | val 0.2697 | val_ndcg@20 0.13247 | r  | r_rep  | best epoch 68
+epoch 69 | train 0.3612 | val 0.2692 | val_ndcg@20 0.13257 | r  | r_rep  | best epoch 69
+epoch 70 | train 0.3601 | val 0.2690 | val_ndcg@20 0.13241 | r  | r_rep  | best epoch 69
+epoch 71 | train 0.3583 | val 0.2685 | val_ndcg@20 0.13297 | r  | r_rep  | best epoch 71
+epoch 72 | train 0.3581 | val 0.2686 | val_ndcg@20 0.13322 | r  | r_rep  | best epoch 72
+epoch 73 | train 0.3566 | val 0.2685 | val_ndcg@20 0.13396 | r  | r_rep  | best epoch 73
+epoch 74 | train 0.3555 | val 0.2681 | val_ndcg@20 0.13406 | r  | r_rep  | best epoch 74
+epoch 75 | train 0.3566 | val 0.2675 | val_ndcg@20 0.13433 | r  | r_rep  | best epoch 75
+epoch 76 | train 0.3569 | val 0.2670 | val_ndcg@20 0.13477 | r  | r_rep  | best epoch 76
+epoch 77 | train 0.3543 | val 0.2667 | val_ndcg@20 0.13477 | r  | r_rep  | best epoch 76
+epoch 78 | train 0.3537 | val 0.2665 | val_ndcg@20 0.13500 | r  | r_rep  | best epoch 78
+epoch 79 | train 0.3546 | val 0.2662 | val_ndcg@20 0.13550 | r  | r_rep  | best epoch 79
+epoch 80 | train 0.3552 | val 0.2660 | val_ndcg@20 0.13520 | r  | r_rep  | best epoch 79
+epoch 81 | train 0.3509 | val 0.2660 | val_ndcg@20 0.13547 | r  | r_rep  | best epoch 79
+epoch 82 | train 0.3505 | val 0.2657 | val_ndcg@20 0.13490 | r  | r_rep  | best epoch 79
+epoch 83 | train 0.3504 | val 0.2657 | val_ndcg@20 0.13468 | r  | r_rep  | best epoch 79
+epoch 84 | train 0.3496 | val 0.2658 | val_ndcg@20 0.13434 | r  | r_rep  | best epoch 79
+epoch 85 | train 0.3500 | val 0.2656 | val_ndcg@20 0.13420 | r  | r_rep  | best epoch 79
+epoch 86 | train 0.3485 | val 0.2654 | val_ndcg@20 0.13518 | r  | r_rep  | best epoch 79
+epoch 87 | train 0.3477 | val 0.2650 | val_ndcg@20 0.13520 | r  | r_rep  | best epoch 79
+epoch 88 | train 0.3468 | val 0.2651 | val_ndcg@20 0.13570 | r  | r_rep  | best epoch 88
+epoch 89 | train 0.3468 | val 0.2649 | val_ndcg@20 0.13618 | r  | r_rep  | best epoch 89
+epoch 90 | train 0.3449 | val 0.2648 | val_ndcg@20 0.13595 | r  | r_rep  | best epoch 89
+epoch 91 | train 0.3468 | val 0.2647 | val_ndcg@20 0.13599 | r  | r_rep  | best epoch 89
+epoch 92 | train 0.3459 | val 0.2646 | val_ndcg@20 0.13575 | r  | r_rep  | best epoch 89
+epoch 93 | train 0.3436 | val 0.2644 | val_ndcg@20 0.13496 | r  | r_rep  | best epoch 89
+epoch 94 | train 0.3443 | val 0.2641 | val_ndcg@20 0.13451 | r  | r_rep  | best epoch 89
+epoch 95 | train 0.3432 | val 0.2641 | val_ndcg@20 0.13469 | r  | r_rep  | best epoch 89
+epoch 96 | train 0.3425 | val 0.2642 | val_ndcg@20 0.13506 | r  | r_rep  | best epoch 89
+epoch 97 | train 0.3428 | val 0.2643 | val_ndcg@20 0.13541 | r  | r_rep  | best epoch 89
+epoch 98 | train 0.3428 | val 0.2642 | val_ndcg@20 0.13567 | r  | r_rep  | best epoch 89
+epoch 99 | train 0.3411 | val 0.2642 | val_ndcg@20 0.13596 | r  | r_rep  | best epoch 89
+{
+  "scenario": "S0",
+  "dataset": "Youshu",
+  "seed": 2022,
+  "es_type": "none",
+  "student_variant": null,
+  "kd": false,
+  "checkpoint": "checkpoints\\Youshu\\EBRec\\model\\S0_seed2022",
+  "stop_epoch": 99,
+  "best_epoch": 89,
+  "best_val_ndcg20": 0.1361824079476808,
+  "best_val": {
+    "recall": {
+      "20": 0.27527331951382433,
+      "40": 0.37010184104638394
+    },
+    "ndcg": {
+      "20": 0.1361824079476808,
+      "40": 0.158093626815832
+    }
+  },
+  "best_test": {
+    "recall": {
+      "20": 0.270532090424605,
+      "40": 0.37204539513982765
+    },
+    "ndcg": {
+      "20": 0.1593251075241847,
+      "40": 0.18684882769595937
+    }
+  },
+  "num_params": 2917120,
+  "efficiency": {
+    "avg_epoch_time_s": 3.0800785101010026,
+    "total_train_time_s": 304.92777249999926,
+    "total_eval_time_s": 382.76248440000745,
+    "epochs_timed": 99,
+    "peak_memory_gb": 0.38987302780151367
+  }
+}
