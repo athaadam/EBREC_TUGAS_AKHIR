@@ -86,7 +86,28 @@ def get_cmd():
                         help="early stopping type (only used by S1/S3 scenarios)")
     parser.add_argument("--seed", default=2022, type=int)
     parser.add_argument("--epochs", default=None, type=int, help="override Emax")
+    parser.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
+                        help="override a config key for ablation/sensitivity runs, e.g. --set kd_beta=0.5")
     return parser.parse_args()
+
+
+def apply_overrides(conf, overrides):
+    """Apply KEY=VALUE overrides, casting each value to the type of the existing config entry."""
+    for item in overrides:
+        key, _, raw = item.partition("=")
+        if key not in conf:
+            raise KeyError("unknown config key: %s" % key)
+        current = conf[key]
+        if isinstance(current, bool):
+            value = raw.lower() in ("1", "true", "yes")
+        elif isinstance(current, int):
+            value = int(raw)
+        elif isinstance(current, float):
+            value = float(raw)
+        else:
+            value = raw
+        conf[key] = value
+    return conf
 
 
 def get_dataset_conf(conf_raw, dataset_name):
@@ -256,6 +277,7 @@ def main():
         conf["es_type"] = paras["es"]
     if paras["epochs"] is not None:
         conf["epochs"] = paras["epochs"]
+    apply_overrides(conf, paras["set"])
 
     set_seed(conf["seed"])
 
@@ -293,6 +315,8 @@ def run_scenario(conf, dataset, sc, lr):
     seed = conf["seed"]
 
     scenario_tag = scenario if conf["es_type"] == "none" else "%s-%s" % (scenario, conf["es_type"])
+    if conf.get("info"):
+        scenario_tag = "%s-%s" % (scenario_tag, conf["info"])
 
     run_dir = os.path.join("logs", dataset_name, scenario_tag, "seed%d" % seed)
     tb_dir = os.path.join("runs", dataset_name, scenario_tag, "seed%d" % seed)
@@ -438,7 +462,9 @@ def run_scenario(conf, dataset, sc, lr):
 
         if stop:
             stop_epoch = epoch
-            if conf["es_type"] != "none":
+            if epoch + 1 >= es.max_epochs:
+                print("Reached max epochs (%d) at epoch %d" % (es.max_epochs, epoch))
+            elif conf["es_type"] != "none":
                 print("Early stopping triggered at epoch %d (es_type=%s)" % (epoch, conf["es_type"]))
             break
 

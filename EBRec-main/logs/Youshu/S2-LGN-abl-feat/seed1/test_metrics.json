@@ -1,0 +1,41 @@
+{
+  "scenario": "S2-LGN",
+  "scenario_tag": "S2-LGN-abl-feat",
+  "dataset": "Youshu",
+  "seed": 1,
+  "es_type": "none",
+  "student_variant": "lightgcn",
+  "kd": true,
+  "checkpoint": "savamodel\\Youshu\\student_lightgcn_S2-LGN-abl-feat_seed1.pt",
+  "stop_epoch": 99,
+  "best_epoch": 99,
+  "best_val_ndcg20": 0.13096359268399904,
+  "best_val": {
+    "recall": {
+      "20": 0.26874171208996916,
+      "40": 0.36516292323208854
+    },
+    "ndcg": {
+      "20": 0.13096359268399904,
+      "40": 0.15324191976213988
+    }
+  },
+  "best_test": {
+    "recall": {
+      "20": 0.26109106148284367,
+      "40": 0.37115781731845643
+    },
+    "ndcg": {
+      "20": 0.15626577961964558,
+      "40": 0.18569891627634968
+    }
+  },
+  "num_params": 1458560,
+  "efficiency": {
+    "avg_epoch_time_s": 3.3395922414142616,
+    "total_train_time_s": 330.6196319000119,
+    "total_eval_time_s": 362.56860670001697,
+    "epochs_timed": 99,
+    "peak_memory_gb": 0.3713846206665039
+  }
+}

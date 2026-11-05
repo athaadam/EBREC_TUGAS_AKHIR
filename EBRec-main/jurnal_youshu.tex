@@ -1,0 +1,339 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage{url}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+\sisetup{detect-all}
+\renewcommand{\abstractname}{Abstrak}
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{1.2em}
+
+% Letakkan gambar pilihan di folder figures/. Placeholder akan tampil sampai
+% berkas gambar dengan nama yang dicantumkan tersedia.
+\newcommand{\optionalfigure}[4]{%
+  \begin{figure}[htbp]
+    \centering
+    \IfFileExists{#1}{%
+      \includegraphics[width=#2\linewidth]{#1}%
+    }{%
+      \fbox{\parbox[c][4cm][c]{0.82\linewidth}{\centering
+        Placeholder gambar\\[0.5em]
+        Tambahkan berkas \texttt{\detokenize{#1}} untuk menggantinya.}}%
+    }%
+    \caption{#3}
+    \label{#4}
+  \end{figure}%
+}
+
+\title{\textbf{Optimasi Efisiensi Pelatihan dan Konsumsi Resource GPU pada Model EBRec Menggunakan Knowledge Distillation dan Early Stopping: Studi pada Dataset Youshu}}
+\author{
+  Adam Atha Al Hashif\\
+  Program Studi Informatika, Fakultas Informatika\\
+  Universitas Telkom, Bandung, Indonesia\\
+  \texttt{[email penulis]}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Enhanced Bundle Recommendation (EBRec) memanfaatkan representasi graf dua tingkat dan contrastive learning untuk meningkatkan kualitas rekomendasi bundle. Namun, proses contrastive learning menambah biaya komputasi, sedangkan pelatihan dengan jumlah epoch tetap berpotensi menghabiskan waktu setelah model mendekati konvergensi. Penelitian ini mengevaluasi Knowledge Distillation (KD) dan Early Stopping berbasis korelasi Pearson pada dataset Youshu. Eksperimen membandingkan EBRec sebagai teacher (S0), student LightGCN dengan KD tanpa Early Stopping (S2-LGN), dan student LightGCN dengan KD serta Early Stopping (S3-LGN-ES1). Setiap konfigurasi dijalankan dengan tiga seed. Early Stopping menggunakan window lima epoch, ambang korelasi $\tau=0{,}64$, dan patience tiga epoch. Rata-rata NDCG@20 S0, S2-LGN, dan S3-LGN-ES1 berturut-turut adalah 0{,}1605, 0{,}1508, dan 0{,}1484. Dibandingkan S2-LGN, S3-LGN-ES1 menurunkan NDCG@20 sekitar 1{,}61\% dan waktu pelatihan terukur sekitar 14{,}16\%; peak memory terukur keduanya sama, sekitar 0{,}372 GB. Dibandingkan S0, S3-LGN-ES1 mengurangi waktu pelatihan sekitar 7{,}76\% dengan penurunan NDCG@20 sekitar 7{,}54\%. Hasil ini menunjukkan bahwa Early Stopping memberikan penghematan waktu pada konfigurasi student yang diuji, tetapi penghematan peak memory tambahan dari Early Stopping tidak teramati. Temuan dibatasi pada satu dataset, tiga seed, dan implementasi pengukuran pada eksperimen ini.
+\end{abstract}
+
+\noindent\textbf{Kata kunci:} rekomendasi bundle, EBRec, knowledge distillation, early stopping, LightGCN, Youshu.
+
+\begin{center}
+\textbf{Training Efficiency and GPU Resource Optimization in EBRec Using Knowledge Distillation and Early Stopping: A Study on the Youshu Dataset}
+\end{center}
+
+\renewcommand{\abstractname}{Abstract}
+\begin{abstract}
+Enhanced Bundle Recommendation (EBRec) uses two-level graph representations and contrastive learning to improve bundle recommendation quality. However, contrastive learning adds computational cost, while a fixed training schedule may continue consuming resources after the model approaches convergence. This study evaluates Knowledge Distillation (KD) and Pearson-correlation-based Early Stopping on the Youshu dataset. We compare EBRec as a teacher (S0), a LightGCN student with KD and no Early Stopping (S2-LGN), and a LightGCN student with KD and Early Stopping (S3-LGN-ES1). Each configuration is run with three random seeds. Early Stopping uses a five-epoch window, correlation threshold $\tau=0.64$, and patience of three epochs. The mean NDCG@20 scores for S0, S2-LGN, and S3-LGN-ES1 are 0.1605, 0.1508, and 0.1484, respectively. Relative to S2-LGN, S3-LGN-ES1 reduces NDCG@20 by approximately 1.61\% and measured training time by 14.16\%; their measured peak memory is the same at approximately 0.372 GB. Relative to S0, S3-LGN-ES1 reduces measured training time by 7.76\%, with a 7.54\% decrease in NDCG@20. These results indicate that Early Stopping saves training time for the tested student configuration, but no additional peak-memory reduction from Early Stopping is observed. Findings are limited to one dataset, three seeds, and the measurement implementation used in these experiments.
+\end{abstract}
+
+\noindent\textbf{Keywords:} bundle recommendation, EBRec, knowledge distillation, early stopping, LightGCN, Youshu.
+
+\section{Pendahuluan}
+
+Rekomendasi bundle bertujuan menyarankan sekumpulan item yang saling berkaitan, bukan hanya satu item secara terpisah. Representasi bundle dapat memanfaatkan hubungan bundle--item serta interaksi pengguna agar preferensi yang dipelajari lebih kaya \cite{chang2020bundle,du2025ebrec}. Enhanced Bundle Recommendation (EBRec) mengembangkan representasi tingkat item dengan memanfaatkan korelasi bundle--user--item dan interaksi pengguna--item yang diperkaya. Model tersebut menggunakan pembelajaran kontras antar-view untuk menyelaraskan representasi item dan bundle \cite{du2025ebrec}.
+
+Kualitas representasi yang diperoleh melalui pembelajaran kontras memiliki biaya komputasi. Pada implementasi EBRec yang menjadi dasar penelitian ini, loss kontras membentuk perbandingan kemiripan antarrepresentasi dalam batch. Di sisi lain, pelatihan yang selalu berjalan hingga epoch maksimum dapat menggunakan waktu tambahan meskipun kualitas validasi tidak lagi membaik. Knowledge Distillation (KD) menawarkan mekanisme untuk memindahkan pengetahuan teacher ke student yang lebih kecil \cite{hinton2015distilling,gou2021survey}. Early Stopping dapat menghentikan pelatihan sebelum epoch maksimum ketika sinyal konvergensi memenuhi kriteria tertentu \cite{prechelt1998early}.
+
+Penelitian ini berfokus pada evaluasi tiga konfigurasi di dataset Youshu: EBRec teacher sebagai baseline (S0), student LightGCN dengan KD tanpa Early Stopping (S2-LGN), dan student LightGCN dengan KD serta Early Stopping berbasis korelasi Pearson (S3-LGN-ES1). S2-LGN digunakan untuk memisahkan efek penggunaan student dan KD, sedangkan perbandingan S3-LGN-ES1 terhadap S2-LGN mengisolasi tambahan efek Early Stopping pada konfigurasi student yang sama.
+
+Pertanyaan penelitian yang dikaji adalah:
+\begin{enumerate}
+  \item Bagaimana kualitas rekomendasi student LightGCN dengan KD dibandingkan EBRec teacher pada Youshu?
+  \item Apakah Early Stopping berbasis korelasi Pearson mengurangi durasi pelatihan student dibandingkan KD tanpa Early Stopping?
+  \item Bagaimana peak memory dan jumlah parameter student dibandingkan model teacher?
+\end{enumerate}
+
+Kontribusi artikel ini adalah menyajikan evaluasi terukur atas tiga konfigurasi tersebut menggunakan tiga seed yang sama, membandingkan metrik rekomendasi dan efisiensi, serta membahas batasan hasil berdasarkan log eksperimen yang tersedia. Penelitian ini hanya menguji dataset Youshu; oleh karena itu, hasilnya tidak dimaksudkan sebagai generalisasi ke dataset bundle recommendation lain.
+
+\section{Landasan Teori}
+
+\subsection{EBRec dan rekomendasi bundle}
+
+Model rekomendasi graf memanfaatkan relasi interaksi untuk mempropagasikan informasi antarpengguna dan item. LightGCN menyederhanakan propagasi graf dengan menghilangkan transformasi fitur dan aktivasi yang tidak diperlukan pada rekomendasi kolaboratif \cite{he2020lightgcn}. EBRec memperluas konteks bundle dengan menggabungkan representasi item-level dan bundle-level, serta menggunakan contrastive learning untuk menyelaraskan kedua view \cite{du2025ebrec}. Dalam penelitian ini, EBRec digunakan sebagai teacher dan baseline S0.
+
+\subsection{Knowledge Distillation}
+
+KD mentransfer informasi dari model teacher yang telah dilatih ke model student. Eksperimen ini menggunakan dua komponen distilasi. Feature loss menyelaraskan representasi student dan teacher setelah representasi student diproyeksikan ke dimensi teacher. Relation loss menyelaraskan distribusi kemiripan antarentitas pada subset sampel. Dengan demikian, student belajar meniru representasi dan relasi yang dibentuk teacher tanpa menghitung kembali contrastive loss EBRec pada setiap epoch student.
+
+\subsection{Early Stopping berbasis korelasi Pearson}
+
+ES1 menghitung korelasi Pearson antara urutan loss training dan loss validasi pada window sepanjang $W$ epoch:
+\begin{equation}
+  r_t = \operatorname{corr}_{P}
+  \left(
+    L^{\mathrm{train}}_{t-W+1:t},
+    L^{\mathrm{val}}_{t-W+1:t}
+  \right).
+\end{equation}
+Counter bertambah ketika $r_t < \tau$ dan direset ketika kondisi tersebut tidak terpenuhi. Pelatihan berhenti setelah kondisi itu terpenuhi selama $p$ pemeriksaan berturut-turut. Parameter yang digunakan pada S3-LGN-ES1 adalah $W=5$, $\tau=0{,}64$, dan $p=3$. Model terbaik tetap dipilih berdasarkan NDCG@20 pada data validasi, bukan berdasarkan epoch terakhir.
+
+\section{Metodologi}
+
+\subsection{Dataset dan pembagian data}
+
+Eksperimen menggunakan dataset Youshu yang tersedia pada repositori penelitian. Berkas data menyatakan 8.039 pengguna, 4.771 bundle, dan 32.770 item. Interaksi pengguna--bundle dibagi menjadi 34.416 pasangan training, 5.189 pasangan validasi (tune), dan 9.746 pasangan test. Dataset juga memuat 176.667 relasi bundle--item dan 138.515 interaksi pengguna--item. Pembagian tersebut digunakan sebagaimana tersedia; tidak dilakukan penggabungan ulang antar-split.
+
+\begin{table}[htbp]
+\centering
+\caption{Ringkasan dataset Youshu yang digunakan.}
+\label{tab:dataset}
+\begin{tabular}{lr}
+\toprule
+Komponen & Jumlah \\
+\midrule
+Pengguna & 8.039 \\
+Bundle & 4.771 \\
+Item & 32.770 \\
+Interaksi pengguna--bundle training & 34.416 \\
+Interaksi pengguna--bundle validasi & 5.189 \\
+Interaksi pengguna--bundle test & 9.746 \\
+Relasi bundle--item & 176.667 \\
+Interaksi pengguna--item & 138.515 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\footnotesize Epoch aktual adalah jumlah epoch yang benar-benar dijalankan. Akumulasi waktu training mengecualikan epoch pertama sebagai warm-up. Jumlah parameter adalah parameter model prediksi dan tidak memasukkan projection layer KD.
+\end{table}
+
+\subsection{Konfigurasi dan skenario eksperimen}
+
+Konfigurasi teacher dan student menggunakan batch size training dan evaluasi sebesar 4.096, satu layer propagasi, serta dimensi embedding teacher sebesar 64. Student LightGCN menggunakan dimensi embedding 32 dan mempertahankan struktur dua view EBRec, tetapi tidak menghitung contrastive loss. Optimisasi menggunakan Adam dengan learning rate $10^{-3}$ dan regularisasi L2 $10^{-4}$. Teacher menggunakan edge dropout (ED) dengan rasio 0{,}6 pada graf item-level, 0{,}4 pada graf bundle-level, dan 0{,}1 pada agregasi bundle--item; jumlah negative sample BPR adalah satu. Batas maksimum pelatihan adalah 100 epoch dan evaluasi dijalankan tiap epoch. Konfigurasi KD menggunakan feature loss dan relation loss dengan bobot $\alpha=1$, $\beta=1$, suhu $\rho=0{,}25$, dan ukuran subset relation loss $m=256$. Teacher cache yang sama, diekspor dari checkpoint EBRec \texttt{S0\_seed2022}, digunakan untuk eksperimen KD. Setiap skenario dijalankan dengan seed 1, 42, dan 2022.
+
+\begin{table}[htbp]
+\centering
+\caption{Skenario eksperimen yang dibandingkan.}
+\label{tab:scenarios}
+\begin{tabular}{lllll}
+\toprule
+Kode & Model & KD & Early Stopping & Seed \\
+\midrule
+S0 & EBRec teacher, $d=64$ & Tidak & Tidak & 1, 42, 2022 \\
+S2-LGN & LightGCN student, $d=32$ & Ya & Tidak & 1, 42, 2022 \\
+S3-LGN-ES1 & LightGCN student, $d=32$ & Ya & Pearson ES1 & 1, 42, 2022 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Fungsi objektif}
+
+Teacher EBRec dioptimalkan menggunakan loss Bayesian Personalized Ranking (BPR), contrastive loss antar-view, dan regularisasi. Student LightGCN tidak menggunakan contrastive loss; untuk skenario KD, objektif student adalah:
+\begin{equation}
+  \mathcal{L}_{\mathrm{student}}
+  = \mathcal{L}_{\mathrm{BPR}}
+  + \alpha \mathcal{L}_{\mathrm{feat}}
+  + \beta \mathcal{L}_{\mathrm{rel}}
+  + \lambda_2 \lVert \Theta \rVert_2^2.
+\end{equation}
+Feature loss menghitung mean squared error pada representasi pengguna dan bundle di kedua view setelah proyeksi student ke dimensi teacher. Relation loss dihitung sebagai divergensi Kullback--Leibler antara distribusi softmax kemiripan student dan teacher pada subset berukuran paling banyak $m$:
+\begin{equation}
+  \mathcal{L}_{\mathrm{rel}}
+  = D_{\mathrm{KL}}(P_T \,\|\, P_S), \qquad
+  P = \operatorname{softmax}\left(\frac{\widehat{E}\widehat{E}^{\mathsf T}}{\rho}\right),
+\end{equation}
+dengan $\widehat{E}$ adalah representasi ternormalisasi. Projection layer hanya digunakan dalam perhitungan distilasi, bukan sebagai bagian dari model student saat inferensi.
+
+\subsection{Metrik evaluasi}
+
+Kualitas rekomendasi dievaluasi menggunakan Recall@K dan NDCG@K untuk $K \in \{20,40\}$. Recall untuk pengguna $u$ dihitung sebagai jumlah bundle relevan pada top-$K$ dibagi jumlah bundle relevan pengguna tersebut. NDCG menormalkan discounted cumulative gain berdasarkan nilai idealnya:
+\begin{equation}
+  \mathrm{DCG@K}(u)
+  = \sum_{i=1}^{K}\frac{\mathrm{rel}_{u,i}}{\log_2(i+1)}, \qquad
+  \mathrm{NDCG@K}(u)
+  = \frac{\mathrm{DCG@K}(u)}{\mathrm{IDCG@K}(u)}.
+\end{equation}
+Skor dilaporkan sebagai rata-rata atas pengguna yang memiliki ground-truth pada split evaluasi.
+
+Efisiensi dilaporkan melalui durasi training, waktu evaluasi, jumlah epoch aktual, peak memory GPU, dan jumlah parameter model. Waktu per epoch pertama dikecualikan dari akumulasi waktu training sebagai warm-up. Peak memory adalah \texttt{torch.cuda.max\_memory\_allocated} selama satu run, bukan keseluruhan VRAM yang terpasang atau memory reserved oleh CUDA. Jumlah parameter yang tercatat adalah parameter model; parameter projection untuk KD tidak termasuk hitungan ini.
+
+\subsection{Lingkungan dan protokol}
+
+Eksperimen dijalankan menggunakan NVIDIA GeForce GTX 1050 Ti, PyTorch 2.14.1+cu126, dan Python 3.14 pada lingkungan Windows. Model terbaik dipilih berdasarkan NDCG@20 validasi. Implementasi saat ini menghitung metrik test pada setiap epoch, tetapi pemilihan checkpoint didasarkan pada metrik validasi; metrik test yang disajikan berasal dari checkpoint dengan skor validasi terbaik. Skor test per epoch tersedia di log selama analisis, sehingga protokol ini tidak sepenuhnya blind terhadap test.
+
+Nilai $\tau=0{,}64$ merupakan setelan eksploratif yang dipilih setelah meninjau kurva loss dan validasi Youshu yang tersedia, bukan nilai universal atau hasil pencarian hiperparameter yang independen. Evaluasi konfirmasi yang lebih ketat perlu membekukan konfigurasi terlebih dahulu dan menghitung skor test satu kali.
+
+Waktu training dan evaluasi dilaporkan terpisah. Waktu training mencakup epoch yang terukur setelah warm-up dan tidak memasukkan waktu pra-pelatihan teacher atau pembuatan teacher cache. Waktu evaluasi merupakan akumulasi evaluasi per epoch yang dicatat oleh profiler.
+
+\optionalfigure{figures/alur_eksperimen.png}{0.9}{Alur eksperimen teacher, cache representasi, pelatihan student, dan evaluasi. Tambahkan diagram alur pada berkas yang disebutkan.}{fig:workflow}
+
+\section{Hasil dan Pembahasan}
+
+\subsection{Kualitas rekomendasi}
+
+Tabel~\ref{tab:accuracy} menyajikan rata-rata dan simpangan baku sampel dari tiga seed. S0 menghasilkan skor tertinggi pada keempat metrik. S2-LGN memperoleh NDCG@20 rata-rata 0{,}1508, atau sekitar 6{,}03\% lebih rendah daripada S0. S3-LGN-ES1 memperoleh 0{,}1484, sekitar 7{,}54\% di bawah S0 dan 1{,}61\% di bawah S2-LGN. Dengan demikian, penambahan Early Stopping pada student KD memberikan pengurangan skor yang relatif kecil terhadap S2-LGN pada pengukuran ini, tetapi belum mengembalikan akurasi ke tingkat teacher.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Kinerja rekomendasi pada Youshu (rata-rata $\pm$ simpangan baku sampel, $n=3$).}
+\label{tab:accuracy}
+\begin{tabular}{lcccc}
+\toprule
+Skenario & Recall@20 & NDCG@20 & Recall@40 & NDCG@40 \\
+\midrule
+S0 & $0{,}2719 \pm 0{,}0012$ & $0{,}1605 \pm 0{,}0011$ & $0{,}3730 \pm 0{,}0009$ & $0{,}1879 \pm 0{,}0010$ \\
+S2-LGN & $0{,}2545 \pm 0{,}0027$ & $0{,}1508 \pm 0{,}0010$ & $0{,}3524 \pm 0{,}0017$ & $0{,}1777 \pm 0{,}0009$ \\
+S3-LGN-ES1 & $0{,}2530 \pm 0{,}0019$ & $0{,}1484 \pm 0{,}0005$ & $0{,}3472 \pm 0{,}0030$ & $0{,}1744 \pm 0{,}0006$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Efisiensi dan penggunaan memori}
+
+S2-LGN membutuhkan rata-rata 347{,}57 detik waktu training terukur, lebih tinggi daripada S0 (323{,}46 detik). Karena itu, KD dan pengurangan ukuran embedding saja belum menghasilkan penghematan waktu training pada konfigurasi dan perangkat ini. S3-LGN-ES1 membutuhkan 298{,}36 detik, sekitar 14{,}16\% lebih singkat daripada S2-LGN dan 7{,}76\% lebih singkat daripada S0. Jika waktu evaluasi per epoch turut dijumlahkan, total waktu terukur S3-LGN-ES1 adalah sekitar 621{,}99 detik, dibanding 719{,}29 detik untuk S2-LGN dan 730{,}72 detik untuk S0. Angka tersebut tidak memasukkan warm-up, pra-pelatihan teacher, ataupun pembuatan cache.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Efisiensi komputasi (rata-rata $\pm$ simpangan baku sampel, $n=3$).}
+\label{tab:efficiency}
+\begin{tabular}{lrrrrr}
+\toprule
+Skenario & Training (s) & Evaluasi (s) & Epoch aktual & Peak memory (GB) & Parameter model \\
+\midrule
+S0 & $323{,}46 \pm 40{,}83$ & $407{,}27 \pm 82{,}04$ & $100{,}00 \pm 0{,}00$ & $0{,}3900 \pm 0{,}0001$ & 2.917.120 \\
+S2-LGN & $347{,}57 \pm 3{,}15$ & $371{,}71 \pm 2{,}74$ & $100{,}00 \pm 0{,}00$ & $0{,}3715 \pm 0{,}0002$ & 1.458.560 \\
+S3-LGN-ES1 & $298{,}36 \pm 14{,}95$ & $323{,}63 \pm 20{,}34$ & $86{,}00 \pm 4{,}58$ & $0{,}3715 \pm 0{,}0002$ & 1.458.560 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\footnotesize Epoch aktual adalah jumlah epoch yang benar-benar dijalankan. Akumulasi waktu training mengecualikan epoch pertama sebagai warm-up. Jumlah parameter adalah parameter model prediksi dan tidak memasukkan projection layer KD.
+\end{table}
+
+S3-LGN-ES1 menghentikan pelatihan setelah rata-rata 86 epoch aktual, dibandingkan 100 epoch pada S2-LGN. Perbedaan jumlah epoch sejalan dengan penurunan waktu training pada S3. Peak memory S2-LGN dan S3-LGN-ES1 sama pada presisi pelaporan; Early Stopping mengurangi jumlah epoch, bukan kebutuhan memori puncak per epoch. Kedua student menggunakan sekitar setengah parameter model S0 dan menunjukkan peak memory sekitar 4{,}73\% lebih rendah daripada S0. Pengamatan ini konsisten dengan pengurangan kapasitas model student, tetapi tidak membuktikan bahwa KD sendiri menyebabkan penurunan peak memory.
+
+\begin{table}[htbp]
+\centering
+\caption{Hasil tiap seed untuk metrik utama dan efisiensi training.}
+\label{tab:perseed}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Skenario & Seed & NDCG@20 & Recall@20 & Epoch aktual & Training (s) \\
+\midrule
+S0 & 1 & 0{,}1615 & 0{,}2729 & 100 & 370{,}55 \\
+S0 & 42 & 0{,}1607 & 0{,}2721 & 100 & 297{,}96 \\
+S0 & 2022 & 0{,}1593 & 0{,}2705 & 100 & 301{,}86 \\
+\midrule
+S2-LGN & 1 & 0{,}1497 & 0{,}2514 & 100 & 349{,}74 \\
+S2-LGN & 42 & 0{,}1517 & 0{,}2564 & 100 & 343{,}96 \\
+S2-LGN & 2022 & 0{,}1511 & 0{,}2556 & 100 & 349{,}02 \\
+\midrule
+S3-LGN-ES1 & 1 & 0{,}1478 & 0{,}2508 & 85 & 297{,}08 \\
+S3-LGN-ES1 & 42 & 0{,}1488 & 0{,}2538 & 82 & 284{,}09 \\
+S3-LGN-ES1 & 2022 & 0{,}1486 & 0{,}2543 & 91 & 313{,}91 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Rata-rata simpangan baku yang ditampilkan bersifat deskriptif. Jumlah seed yang kecil dan tidak adanya uji hipotesis statistik berarti perbedaan antarskenario tidak boleh disebut signifikan secara statistik. Variasi waktu S0 juga lebih besar daripada variasi S2 dan S3 dalam run yang tercatat; karena itu, perbandingan waktu sebaiknya ditafsirkan bersama simpangan bakunya dan protokol perangkat yang sama.
+
+\optionalfigure{figures/kurva_loss_youshu.png}{0.92}{Kurva loss training dan validasi untuk memperlihatkan perilaku korelasi Pearson ES1. Tambahkan grafik hasil ekspor log.}{fig:loss}
+\optionalfigure{figures/kurva_ndcg20_youshu.png}{0.92}{Kurva NDCG@20 validasi per epoch untuk tiga skenario. Tandai epoch checkpoint terbaik dan epoch berhenti.}{fig:ndcg}
+\optionalfigure{figures/perbandingan_resource_youshu.png}{0.88}{Perbandingan waktu training dan peak memory pada tiga skenario.}{fig:resource}
+
+\subsection{Implikasi terhadap tujuan penelitian}
+
+Hasil menunjukkan trade-off antara kualitas rekomendasi dan efisiensi. Dibandingkan S2-LGN, S3-LGN-ES1 mempertahankan NDCG@20 dengan penurunan rata-rata sekitar 1{,}61\%, sambil mengurangi durasi training sekitar 14{,}16\%. Namun, peak memory tidak berubah antara kedua student. Dibandingkan S0, S3-LGN-ES1 lebih cepat dan lebih kecil dari sisi jumlah parameter, tetapi NDCG@20 turun sekitar 7{,}54\%. Dengan demikian, untuk Youshu, bukti terkuat dari eksperimen ini adalah penghematan waktu melalui Early Stopping pada student; penghematan memori yang terukur berasal dari perbedaan teacher--student, bukan dari mekanisme penghentian dini.
+
+\section{Ancaman Validitas dan Keterbatasan}
+
+Pertama, eksperimen hanya menggunakan Youshu, sehingga hasil tidak dapat digeneralisasi ke NetEase, iFashion, atau dataset lain. Kedua, setiap skenario hanya memiliki tiga seed; simpangan baku memberikan gambaran awal, tetapi belum cukup untuk menyimpulkan signifikansi statistik atau kestabilan pada banyak seed.
+
+Ketiga, $\tau=0{,}64$ dipilih secara eksploratif melalui pemeriksaan kurva loss/validasi Youshu yang sudah tersedia. Nilai ini harus diperlakukan sebagai setelan khusus eksperimen ini, bukan sebagai ambang universal. Karena skor test tercatat pada setiap epoch, analisis ini tidak sepenuhnya blind terhadap test; hasil konfirmasi sebaiknya diperoleh setelah konfigurasi dibekukan dan test dievaluasi satu kali.
+
+Keempat, implementasi mengevaluasi metrik test pada setiap epoch, meskipun checkpoint terbaik dipilih berdasarkan NDCG@20 validasi. Praktik ini membuat hasil test tersedia selama proses eksperimen dan berisiko memengaruhi keputusan manual. Untuk evaluasi final, protokol yang lebih kuat adalah memilih checkpoint hanya dari validasi, kemudian menjalankan evaluasi test satu kali setelah konfigurasi dibekukan.
+
+Kelima, peak memory yang dilaporkan adalah peak alokasi tensor PyTorch, bukan pemakaian VRAM total oleh proses atau seluruh perangkat. Pengukuran runtime dilakukan pada satu GPU konsumen; hasil waktu dapat berubah pada perangkat, beban sistem, dan kondisi eksekusi berbeda. Waktu teacher training serta pembuatan cache tidak termasuk dalam angka student, sehingga angka tersebut merepresentasikan waktu pelatihan student, bukan keseluruhan biaya siklus hidup teacher--student.
+
+\section{Kesimpulan}
+
+Artikel ini membandingkan EBRec teacher, student LightGCN dengan KD, dan student LightGCN dengan KD serta Early Stopping Pearson pada dataset Youshu menggunakan tiga seed. S0 memperoleh akurasi tertinggi dengan NDCG@20 rata-rata 0{,}1605. S2-LGN menghasilkan 0{,}1508, sedangkan S3-LGN-ES1 menghasilkan 0{,}1484. Early Stopping mengurangi jumlah epoch aktual rata-rata dari 100 menjadi 86 dan waktu training terukur S3 sekitar 14{,}16\% dibanding S2, dengan penurunan NDCG@20 sekitar 1{,}61\% terhadap S2.
+
+Peak memory S2 dan S3 sama pada presisi pengukuran, sedangkan keduanya sekitar 4{,}73\% di bawah S0 dan memiliki sekitar 50\% parameter model teacher. Oleh sebab itu, hasil Youshu mendukung adanya trade-off: Early Stopping mengurangi waktu student, sedangkan student yang lebih kecil mengurangi parameter dan peak memory relatif terhadap teacher. Hasil ini belum menunjukkan penghematan peak memory tambahan dari Early Stopping dan tidak membuktikan generalisasi di luar Youshu. Penelitian lanjutan perlu menggunakan protokol evaluasi test satu kali setelah konfigurasi dibekukan, mengevaluasi variasi seed yang lebih banyak, dan mengukur biaya pelatihan teacher serta cache bila efisiensi siklus hidup sistem menjadi sasaran.
+
+\section*{Ketersediaan Data dan Kode}
+
+Eksperimen merujuk pada dataset Youshu dan kode penelitian yang digunakan untuk menghasilkan log. Detail konfigurasi, log per epoch, dan ringkasan metrik per seed tersedia pada direktori hasil eksperimen lokal. Sebelum publikasi, lengkapi tautan repositori publik, lisensi dataset, dan instruksi reproduksi yang sesuai dengan kebijakan distribusi data.
+
+\begin{thebibliography}{99}
+
+\bibitem{chang2020bundle}
+J. Chang, C. Gao, X. He, D. Jin, and Y. Li,
+``Bundle Recommendation with Graph Convolutional Networks,''
+in \textit{Proceedings of the 43rd International ACM SIGIR Conference on Research and Development in Information Retrieval}, 2020, pp. 1673--1676,
+doi: 10.1145/3397271.3401198.
+
+\bibitem{du2025ebrec}
+X. Du, K. Qian, Y. Ma, and X. Xiang,
+``Enhancing Item-level Bundle Representation for Bundle Recommendation,''
+\textit{ACM Transactions on Recommender Systems}, vol. 3, no. 3, pp. 1--21, 2025,
+doi: 10.1145/3637067.
+
+\bibitem{he2020lightgcn}
+X. He, K. Deng, X. Wang, Y. Li, Y. Zhang, and M. Wang,
+``LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation,''
+in \textit{Proceedings of the 43rd International ACM SIGIR Conference on Research and Development in Information Retrieval}, 2020, pp. 639--648.
+
+\bibitem{hinton2015distilling}
+G. Hinton, O. Vinyals, and J. Dean,
+``Distilling the Knowledge in a Neural Network,''
+arXiv:1503.02531, 2015.
+
+\bibitem{gou2021survey}
+J. Gou, B. Yu, S. J. Maybank, and D. Tao,
+``Knowledge Distillation: A Survey,''
+\textit{International Journal of Computer Vision}, vol. 129, no. 6, pp. 1789--1819, 2021.
+
+\bibitem{prechelt1998early}
+L. Prechelt,
+``Early Stopping---But When?''
+in \textit{Neural Networks: Tricks of the Trade}, G. B. Orr and K.-R. M{\"u}ller, Eds.
+Berlin, Heidelberg: Springer, 1998, pp. 55--69,
+doi: 10.1007/3-540-49430-8\_3.
+
+\end{thebibliography}
+
+\end{document}
